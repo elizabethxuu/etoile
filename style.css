@@ -122,7 +122,8 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--t
 @media (max-width: 600px) { #modes { grid-template-columns: 1fr; } }
 .mode { padding: 12px 14px; cursor: pointer; margin: 0; font-weight: 400; border-left: 1px solid var(--mist); }
 .mode:first-child { border-left: 0; }
-.mode input { position: absolute; opacity: 0; pointer-events: none; }
+.mode { position: relative; }
+.mode input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .mode b { display: block; font: 400 21px/1.2 var(--display); }
 .mode span { color: var(--ink-soft); font-size: 12.5px; }
 .mode.on { background: var(--ink); color: var(--porcelain); }
