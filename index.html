@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Étoile — demo talk tracks from what executives actually said</title>
   <meta name="description" content="Étoile turns executive podcasts, interviews and RFPs into a scene-by-scene demo talk track, with a source for every line." />
-  <meta name="theme-color" content="#f4f7f6" />
+  <meta name="theme-color" content="#fdfcf8" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://etoile-transcribe.vercel.app/" />
   <meta property="og:title" content="Étoile — walk into the demo already knowing what they said" />
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,500&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -27,47 +27,50 @@
       <a href="#how">How it works</a>
       <a href="#privacy">Privacy</a>
       <a href="https://github.com/elizabethxuu/etoile" target="_blank" rel="noopener">GitHub</a>
-      <a class="nav-cta" href="#studio">Write an Overture</a>
+      <a class="pill dark" href="#studio">Write an Overture</a>
     </div>
   </nav>
 
   <header class="hero" id="top">
-    <h1>Walk into the demo already knowing what they said.</h1>
+    <div class="glow glow-hero" aria-hidden="true"><i class="spark s1">✦</i><i class="spark s2">✦</i><i class="spark s3">✦</i><i class="spark s4">✦</i></div>
+    <a class="tag" href="https://github.com/elizabethxuu/etoile" target="_blank" rel="noopener"><span>Free and open source</span><span class="tag-link">Read the code ›</span></a>
+    <h1><span>Walk into the demo</span> <span class="soft">already knowing what they said.</span></h1>
     <p class="lede">Paste what the client's executives said on podcasts and earnings calls, plus the RFP. Étoile writes your talk track scene by scene, and every line comes with its source.</p>
-
-    <div class="stage" id="stage" aria-live="polite">
-      <div class="spotlight" aria-hidden="true"></div>
-      <figure class="said">
-        <figcaption>They said</figcaption>
-        <blockquote id="said-quote">“A nurse navigator opens eleven screens to answer one question.”</blockquote>
-        <cite id="said-source">Dana Okafor, CIO, on The Operating Room podcast, October 2026</cite>
-      </figure>
-      <div class="thread" aria-hidden="true"><span class="star">✦</span></div>
-      <figure class="say">
-        <figcaption>You say</figcaption>
-        <p id="say-line">“Dana, you said a nurse navigator opens eleven screens to answer one question. Let's answer one in a single screen.”</p>
-        <cite id="say-scene">Opening scene, on the Patient 360 screen</cite>
-      </figure>
-      <p class="stage-note">A fictional client, from the sample Overture</p>
-      <div class="dots" id="dots" role="tablist" aria-label="Examples"></div>
-    </div>
-
-    <div class="cta">
-      <a class="btn primary" href="#studio" id="cta-sample">Read the full sample</a>
-      <a class="btn quiet" href="#studio">Use your own transcripts</a>
-    </div>
+    <a class="pill dark big" href="#studio" id="cta-sample">Read the full sample</a>
   </header>
 
-  <section class="how" id="how">
-    <div class="how-title">
-      <h2>How a talk track comes together</h2>
-      <p>Four passes over what you paste, in the order a good demo lead would do them.</p>
+  <section class="showcase" aria-label="Example">
+    <div class="window" id="stage" aria-live="polite">
+      <div class="window-bar">
+        <span class="crumbs"><span class="muted">Overtures</span><span class="sep">›</span>Meridian Health, finalist demo</span>
+        <span class="chips"><span class="chip">3 executives</span><span class="chip">6 receipts</span><span class="chip ok">Ready to rehearse</span></span>
+      </div>
+      <div class="window-body">
+        <figure class="said">
+          <figcaption>They said</figcaption>
+          <blockquote id="said-quote">“A nurse navigator opens eleven screens to answer one question.”</blockquote>
+          <cite id="said-source">Dana Okafor, CIO, on The Operating Room podcast, October 2026</cite>
+        </figure>
+        <figure class="say">
+          <figcaption>You say</figcaption>
+          <p id="say-line">“Dana, you said a nurse navigator opens eleven screens to answer one question. Let's answer one in a single screen.”</p>
+          <cite id="say-scene">Opening scene, on the Patient 360 screen</cite>
+        </figure>
+      </div>
     </div>
-    <ol class="acts">
-      <li><span class="act">I</span><div><h3>Read the room</h3><p>Each executive's priorities, pain points and favorite phrases, each with the exact quote, source and date.</p></div></li>
-      <li><span class="act">II</span><div><h3>Follow the money</h3><p>The RFP's must-have requirements, evaluation weights, timeline and named systems, by section number.</p></div></li>
-      <li><span class="act">III</span><div><h3>Compare what they said with what they fund</h3><p>Every theme lands in one square of the grid below, which decides where it goes in the demo.</p></div></li>
-      <li><span class="act">IV</span><div><h3>Write the Overture</h3><p>Scenes with the hook, exact clicks, the line that lands it, likely pushback and persona switches, timed to the meeting.</p></div></li>
+    <div class="under">
+      <p class="note">A fictional client, from the sample Overture</p>
+      <div class="bars" id="dots" role="tablist" aria-label="Examples"></div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <h2><span>Four passes over what you paste.</span> <span class="soft">In the order a good demo lead would do them.</span></h2>
+    <ol class="passes">
+      <li><h3>Read the room</h3><p>Each executive's priorities, pain points and favorite phrases, each with the exact quote, source and date.</p></li>
+      <li><h3>Follow the money</h3><p>The RFP's must-have requirements, evaluation weights, timeline and named systems, by section number.</p></li>
+      <li><h3>Compare said with funded</h3><p>Every theme lands in one square of the grid below, which decides where it goes in the demo.</p></li>
+      <li><h3>Write the Overture</h3><p>Scenes with the hook, exact clicks, the line that lands it, likely pushback and persona switches, timed to the meeting.</p></li>
     </ol>
 
     <div class="grid2x2" aria-label="Said versus funded">
@@ -83,94 +86,113 @@
   </section>
 
   <main class="studio" id="studio">
-    <h2>Write an Overture</h2>
-    <div class="desk">
-      <section class="inputs" aria-label="Inputs">
-        <div class="row3">
-          <label>Client<input id="client" placeholder="Meridian Health" /></label>
-          <label>Meeting<input id="meeting" placeholder="Finalist demo" /></label>
-          <label>Date<input id="date" type="date" /></label>
-        </div>
+    <h2><span>Write an Overture.</span> <span class="soft">Paste, choose a mode, and press Write.</span></h2>
+    <div class="window studio-window">
+      <div class="window-bar">
+        <span class="crumbs"><span class="muted">Studio</span><span class="sep">›</span>New Overture</span>
+        <span class="chips"><span class="chip">Runs in your browser</span></span>
+      </div>
+      <div class="desk">
+        <section class="inputs" aria-label="Inputs">
+          <div class="row3">
+            <label>Client<input id="client" placeholder="Meridian Health" /></label>
+            <label>Meeting<input id="meeting" placeholder="Finalist demo" /></label>
+            <label>Date<input id="date" type="date" /></label>
+          </div>
 
-        <label>Executive transcripts
-          <span class="hint">Podcasts, interviews, keynotes, earnings calls. Include who spoke, their title, the source and the date.</span>
-          <textarea id="transcripts" rows="8" placeholder="Dana Okafor, CIO, The Operating Room podcast, Oct 2026&#10;[04:12] Our frontline teams are drowning in clicks…"></textarea>
-        </label>
-        <label class="file">Add transcript files (.txt, .md, .vtt, .srt)<input id="files" type="file" accept=".txt,.md,.vtt,.srt" multiple /></label>
-
-        <label>RFP or procurement notes
-          <span class="hint">Requirements with section numbers, evaluation criteria and timeline.</span>
-          <textarea id="rfp" rows="6" placeholder="§2.1 Unified console…"></textarea>
-        </label>
-
-        <div class="row2">
-          <label>Demo flow
-            <span class="hint">The product, its screens and the personas you can switch between.</span>
-            <textarea id="flow" rows="4"></textarea>
+          <label>Executive transcripts
+            <span class="hint">Podcasts, interviews, keynotes, earnings calls. Include who spoke, their title, the source and the date.</span>
+            <textarea id="transcripts" rows="8" placeholder="Dana Okafor, CIO, The Operating Room podcast, Oct 2026&#10;[04:12] Our frontline teams are drowning in clicks…"></textarea>
           </label>
-          <label>Meeting context
-            <span class="hint">Who's in the room, how long you have, and the goal.</span>
-            <textarea id="context" rows="4"></textarea>
+          <label class="file">Add transcript files (.txt, .md, .vtt, .srt)<input id="files" type="file" accept=".txt,.md,.vtt,.srt" multiple /></label>
+
+          <label>RFP or procurement notes
+            <span class="hint">Requirements with section numbers, evaluation criteria and timeline.</span>
+            <textarea id="rfp" rows="6" placeholder="§2.1 Unified console…"></textarea>
           </label>
-        </div>
 
-        <fieldset class="modes">
-          <legend>What do you need?</legend>
-          <div id="modes"></div>
-        </fieldset>
-
-        <details class="key" id="keybox">
-          <summary>Your Claude API key</summary>
-          <p class="hint">Requests go straight from your browser to Anthropic. Your key is never sent anywhere else, and it's saved on this device only if you tick the box. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
           <div class="row2">
-            <label>API key<input id="apikey" type="password" autocomplete="off" placeholder="sk-ant-…" /></label>
-            <label>Model
-              <select id="model">
-                <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
-                <option value="claude-opus-5-5">Claude Opus 5.5</option>
-                <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
-              </select>
+            <label>Demo flow
+              <span class="hint">The product, its screens and the personas you can switch between.</span>
+              <textarea id="flow" rows="4"></textarea>
+            </label>
+            <label>Meeting context
+              <span class="hint">Who's in the room, how long you have, and the goal.</span>
+              <textarea id="context" rows="4"></textarea>
             </label>
           </div>
-          <label class="check"><input id="remember" type="checkbox" /> Remember my key on this device</label>
-        </details>
 
-        <div class="actions">
-          <button id="run" class="btn primary">Write the Overture</button>
-          <button id="sample" class="btn quiet">Load the sample</button>
-          <span class="kbd">or press ⌘ Enter</span>
-        </div>
-        <p id="status" class="status" role="status"></p>
-      </section>
+          <fieldset class="modes">
+            <legend>What do you need?</legend>
+            <div id="modes"></div>
+          </fieldset>
 
-      <section class="programme" aria-label="Overture">
-        <div class="out-bar">
-          <span class="out-title">Your Overture</span>
-          <div>
-            <button id="copy" class="btn small" disabled>Copy</button>
-            <button id="download" class="btn small" disabled>Download</button>
+          <details class="key" id="keybox">
+            <summary>Your Claude API key</summary>
+            <p class="hint">Requests go straight from your browser to Anthropic. Your key is never sent anywhere else, and it's saved on this device only if you tick the box. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
+            <div class="row2">
+              <label>API key<input id="apikey" type="password" autocomplete="off" placeholder="sk-ant-…" /></label>
+              <label>Model
+                <select id="model">
+                  <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+                  <option value="claude-opus-5-5">Claude Opus 5.5</option>
+                  <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
+                </select>
+              </label>
+            </div>
+            <label class="check"><input id="remember" type="checkbox" /> Remember my key on this device</label>
+          </details>
+
+          <div class="actions">
+            <button id="run" class="pill dark">Write the Overture</button>
+            <button id="sample" class="pill light">Load the sample</button>
+            <span class="kbd">or press ⌘ Enter</span>
           </div>
-        </div>
-        <article id="out" class="md">
-          <div class="empty">
-            <p class="empty-title">The curtain is down.</p>
-            <p>Paste a transcript and press Write, or load the sample to see a finished Overture.</p>
+          <p id="status" class="status" role="status"></p>
+        </section>
+
+        <section class="programme" aria-label="Overture">
+          <div class="out-bar">
+            <span class="out-title">Your Overture</span>
+            <div>
+              <button id="copy" class="pill light small" disabled>Copy</button>
+              <button id="download" class="pill light small" disabled>Download</button>
+            </div>
           </div>
-        </article>
-      </section>
+          <article id="out" class="md">
+            <div class="empty">
+              <p class="empty-title">The curtain is down.</p>
+              <p>Paste a transcript and press Write, or load the sample to see a finished Overture.</p>
+            </div>
+          </article>
+        </section>
+      </div>
     </div>
   </main>
 
+  <section class="closing">
+    <div class="glow glow-close" aria-hidden="true"><i class="spark s5">✦</i><i class="spark s6">✦</i></div>
+    <h2><span>Your next demo, already rehearsed.</span> <span class="soft">Paste a transcript and Étoile writes the rest.</span></h2>
+    <p>No account and no server. Bring your own Claude key, or read the sample first.</p>
+    <a class="pill dark big" href="#studio">Write an Overture</a>
+  </section>
+
   <section class="trust" id="privacy">
-    <p><b>Never invents a quote.</b> Every hook traces to a quote or an RFP section, and anything without a source is marked inferred.</p>
-    <p><b>Your key stays with you.</b> There's no server and no database. Requests go from your browser straight to Anthropic.</p>
-    <p><b>Safe for confidential work.</b> Étoile stores and logs nothing you paste. Close the tab and it's gone.</p>
-    <p><b>Open source.</b> Read every line on <a href="https://github.com/elizabethxuu/etoile" target="_blank" rel="noopener">GitHub</a>, MIT licensed.</p>
+    <div><h4>Never invents a quote</h4><p>Every hook traces to a quote or an RFP section, and anything without a source is marked inferred.</p></div>
+    <div><h4>Your key stays with you</h4><p>There's no server and no database. Requests go from your browser straight to Anthropic.</p></div>
+    <div><h4>Safe for confidential work</h4><p>Étoile stores and logs nothing you paste. Close the tab and it's gone.</p></div>
+    <div><h4>Open source</h4><p>Read every line on <a href="https://github.com/elizabethxuu/etoile" target="_blank" rel="noopener">GitHub</a>, MIT licensed.</p></div>
   </section>
 
   <footer>
-    <span class="wordmark small">Étoile</span>
-    <span>Made by <a href="https://www.elizabeth-xu.com" target="_blank" rel="noopener">Elizabeth Xu</a> with Claude. The sample client is fictional.</span>
+    <div class="foot-top">
+      <p class="foot-line"><span>Demo talk tracks</span> <span class="soft">from what executives actually said.</span></p>
+      <span class="wordmark">Étoile</span>
+    </div>
+    <div class="foot-bottom">
+      <span>Made by <a href="https://www.elizabeth-xu.com" target="_blank" rel="noopener">Elizabeth Xu</a> with Claude. The sample client is fictional.</span>
+      <a href="https://github.com/elizabethxuu/etoile" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </footer>
 
   <script type="module" src="app.js"></script>
