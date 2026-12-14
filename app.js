@@ -125,6 +125,7 @@ function loadSample() {
 }
 $("sample").addEventListener("click", loadSample);
 $("cta-sample").addEventListener("click", () => setTimeout(loadSample, 50));
+$("tag-sample").addEventListener("click", () => setTimeout(loadSample, 50));
 
 document.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key === "Enter") $("run").click();
