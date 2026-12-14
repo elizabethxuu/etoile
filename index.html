@@ -4,101 +4,167 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Étoile · Demo talk tracks from what executives actually said</title>
-  <meta name="description" content="Étoile turns executive podcasts, interviews and RFPs into a scene-by-scene demo talk track with receipts." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+  <meta name="description" content="Étoile turns executive podcasts, interviews and RFPs into a scene-by-scene demo talk track, with a source for every line." />
+  <meta name="theme-color" content="#fbf8f4" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://etoile-transcribe.vercel.app/" />
+  <meta property="og:title" content="Étoile · Walk into the demo already knowing what they said" />
+  <meta property="og:description" content="Turn executive podcasts and RFPs into a scene-by-scene demo talk track, with a source for every line." />
+  <meta property="og:image" content="https://etoile-transcribe.vercel.app/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://etoile-transcribe.vercel.app/og.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="masthead">
-    <div class="mark">✦</div>
-    <h1>Étoile</h1>
-    <p class="tagline">Walk into the demo already knowing what they said.</p>
-    <p class="sub">Paste what the executives said in public and what the RFP asks for. Étoile writes the talk track, scene by scene, with a receipt for every line.</p>
+  <nav class="nav">
+    <a class="brand" href="#top"><span class="star">✦</span> Étoile</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/elizabethxuu/etoile" target="_blank" rel="noopener">GitHub</a>
+      <a class="pill" href="#studio">Open the studio</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">For anyone who leads executive demos</p>
+      <h1>Walk into the demo already knowing what they said.</h1>
+      <p class="lede">Paste what the client's executives said on podcasts and earnings calls, plus the RFP. Étoile writes the talk track scene by scene, and every line comes with its source.</p>
+      <div class="cta">
+        <a class="btn primary" href="#studio" id="cta-sample">See a finished Overture</a>
+        <a class="btn ghost" href="#how">How it works</a>
+      </div>
+      <ul class="proof">
+        <li><b>Every line</b> sourced</li>
+        <li><b>3</b> modes</li>
+        <li><b>No</b> server, no storage</li>
+      </ul>
+    </div>
+    <div class="hero-preview" aria-hidden="true">
+      <div class="window">
+        <div class="window-bar"><i></i><i></i><i></i><span>Overture · Meridian Health</span></div>
+        <div class="window-body md" id="preview"></div>
+      </div>
+    </div>
   </header>
 
-  <main class="stage">
-    <section class="panel inputs" aria-label="Inputs">
-      <div class="row3">
-        <label>Client<input id="client" placeholder="Meridian Health" /></label>
-        <label>Meeting<input id="meeting" placeholder="Finalist demo" /></label>
-        <label>Date<input id="date" type="date" /></label>
-      </div>
+  <section class="how" id="how">
+    <p class="eyebrow center">How it works</p>
+    <h2>From what they said to what you'll say</h2>
+    <ol class="steps">
+      <li><span>01</span><h3>Read the room</h3><p>Each executive's priorities, pain points and favorite phrases, each with the exact quote, source and date.</p></li>
+      <li><span>02</span><h3>Follow the money</h3><p>The RFP's must-have requirements, evaluation weights, timeline and named systems, by section number.</p></li>
+      <li><span>03</span><h3>Said vs. funded</h3><p>Matches what leaders talk about against what they're paying for, so you know what to lead with.</p></li>
+      <li><span>04</span><h3>The Overture</h3><p>Scenes with the hook, exact clicks, the line that lands it, likely pushback and persona switches, timed to the meeting.</p></li>
+    </ol>
 
-      <label>Executive transcripts
-        <span class="hint">Podcasts, interviews, keynotes, earnings calls. Include speaker, title, source and date.</span>
-        <textarea id="transcripts" rows="8" placeholder="Dana Okafor, CIO — The Operating Room podcast, Oct 2026&#10;[04:12] Our frontline teams are drowning in clicks…"></textarea>
-      </label>
-      <label class="file">＋ Add .txt or .md files<input id="files" type="file" accept=".txt,.md,.vtt,.srt" multiple /></label>
+    <div class="verdicts">
+      <div class="v v1"><h4>Said it &amp; funded it</h4><p>Lead with these. The room already agrees.</p></div>
+      <div class="v v2"><h4>Said it, not funded yet</h4><p>Mention lightly. It's next year's budget.</p></div>
+      <div class="v v3"><h4>Funded it, never said it</h4><p>Cover it cleanly and keep moving.</p></div>
+    </div>
+  </section>
 
-      <label>RFP or procurement notes
-        <span class="hint">Requirements with section numbers, evaluation criteria, timeline.</span>
-        <textarea id="rfp" rows="6" placeholder="§2.1 Unified console…"></textarea>
-      </label>
+  <main class="studio" id="studio">
+    <div class="studio-head">
+      <p class="eyebrow">The studio</p>
+      <h2>Write your Overture</h2>
+    </div>
+    <div class="stage">
+      <section class="panel inputs" aria-label="Inputs">
+        <div class="row3">
+          <label>Client<input id="client" placeholder="Meridian Health" /></label>
+          <label>Meeting<input id="meeting" placeholder="Finalist demo" /></label>
+          <label>Date<input id="date" type="date" /></label>
+        </div>
 
-      <div class="row2">
-        <label>Demo flow
-          <span class="hint">Product, screens, personas.</span>
-          <textarea id="flow" rows="4"></textarea>
+        <label>Executive transcripts
+          <span class="hint">Podcasts, interviews, keynotes, earnings calls. Include speaker, title, source and date.</span>
+          <textarea id="transcripts" rows="8" placeholder="Dana Okafor, CIO — The Operating Room podcast, Oct 2026&#10;[04:12] Our frontline teams are drowning in clicks…"></textarea>
         </label>
-        <label>Meeting context
-          <span class="hint">Who's in the room, length, goal.</span>
-          <textarea id="context" rows="4"></textarea>
+        <label class="file">＋ Add .txt or .md files<input id="files" type="file" accept=".txt,.md,.vtt,.srt" multiple /></label>
+
+        <label>RFP or procurement notes
+          <span class="hint">Requirements with section numbers, evaluation criteria, timeline.</span>
+          <textarea id="rfp" rows="6" placeholder="§2.1 Unified console…"></textarea>
         </label>
-      </div>
 
-      <fieldset class="modes">
-        <legend>What do you need?</legend>
-        <div id="modes"></div>
-      </fieldset>
-
-      <details class="key" id="keybox">
-        <summary>Your Claude API key</summary>
-        <p class="hint">Étoile runs on your own key, straight from your browser to Anthropic. It is never sent anywhere else, and it's saved only on this device if you tick the box. Get one at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
         <div class="row2">
-          <label>API key<input id="apikey" type="password" autocomplete="off" placeholder="sk-ant-…" /></label>
-          <label>Model
-            <select id="model">
-              <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
-              <option value="claude-opus-5-5">Claude Opus 5.5</option>
-              <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
-            </select>
+          <label>Demo flow
+            <span class="hint">Product, screens, personas.</span>
+            <textarea id="flow" rows="4"></textarea>
+          </label>
+          <label>Meeting context
+            <span class="hint">Who's in the room, length, goal.</span>
+            <textarea id="context" rows="4"></textarea>
           </label>
         </div>
-        <label class="check"><input id="remember" type="checkbox" /> Remember my key on this device</label>
-      </details>
 
-      <div class="actions">
-        <button id="run" class="primary">Write the Overture</button>
-        <button id="sample" class="ghost">Try the sample</button>
-      </div>
-      <p id="status" class="status" role="status"></p>
-    </section>
+        <fieldset class="modes">
+          <legend>What do you need?</legend>
+          <div id="modes"></div>
+        </fieldset>
 
-    <section class="panel output" aria-label="Overture">
-      <div class="out-bar">
-        <span class="out-title">The Overture</span>
-        <div>
-          <button id="copy" class="ghost small" disabled>Copy</button>
-          <button id="download" class="ghost small" disabled>Download .md</button>
+        <details class="key" id="keybox">
+          <summary>Your Claude API key</summary>
+          <p class="hint">Requests go straight from your browser to Anthropic. Your key is never sent anywhere else, and it's saved only on this device if you tick the box. Get one at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
+          <div class="row2">
+            <label>API key<input id="apikey" type="password" autocomplete="off" placeholder="sk-ant-…" /></label>
+            <label>Model
+              <select id="model">
+                <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+                <option value="claude-opus-5-5">Claude Opus 5.5</option>
+                <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
+              </select>
+            </label>
+          </div>
+          <label class="check"><input id="remember" type="checkbox" /> Remember my key on this device</label>
+        </details>
+
+        <div class="actions">
+          <button id="run" class="btn primary">Write the Overture</button>
+          <button id="sample" class="btn ghost">Load the sample</button>
+          <span class="kbd">⌘ / Ctrl + Enter</span>
         </div>
-      </div>
-      <article id="out" class="md">
-        <div class="empty">
-          <div class="mark big">✦</div>
-          <p>Your talk track appears here.</p>
-          <p class="hint">No key yet? Press <b>Try the sample</b> to see a finished Overture.</p>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section class="panel output" aria-label="Overture">
+        <div class="out-bar">
+          <span class="out-title">The Overture</span>
+          <div>
+            <button id="copy" class="btn ghost small" disabled>Copy</button>
+            <button id="download" class="btn ghost small" disabled>Download .md</button>
+          </div>
         </div>
-      </article>
-    </section>
+        <article id="out" class="md">
+          <div class="empty">
+            <div class="star big">✦</div>
+            <p>Your talk track appears here.</p>
+            <p class="hint">No key yet? Press <b>Load the sample</b> to see a finished Overture.</p>
+          </div>
+        </article>
+      </section>
+    </div>
   </main>
 
+  <section class="trust" id="privacy">
+    <div><h4>Never invents a quote</h4><p>Every hook traces to a quote or an RFP section. Anything without a source is marked <em>inferred</em>.</p></div>
+    <div><h4>Your key stays with you</h4><p>No server and no database. Requests go from your browser straight to the Anthropic API.</p></div>
+    <div><h4>Built for confidential work</h4><p>Nothing you paste is stored or logged by Étoile. Close the tab and it's gone.</p></div>
+    <div><h4>Open source</h4><p>Read every line on <a href="https://github.com/elizabethxuu/etoile" target="_blank" rel="noopener">GitHub</a>. MIT licensed.</p></div>
+  </section>
+
   <footer>
-    Built by <a href="https://www.elizabeth-xu.com" target="_blank" rel="noopener">Elizabeth Xu</a> with Claude ·
-    <a href="https://github.com/elizabethxuu/etoile" target="_blank" rel="noopener">Code</a> ·
-    Never invents a quote: anything without a source is marked inferred.
+    <span class="brand small"><span class="star">✦</span> Étoile</span>
+    <span>Built by <a href="https://www.elizabeth-xu.com" target="_blank" rel="noopener">Elizabeth Xu</a> with Claude</span>
+    <span>The sample client is fictional.</span>
   </footer>
 
   <script type="module" src="app.js"></script>

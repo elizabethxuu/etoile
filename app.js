@@ -61,11 +61,20 @@ function status(msg, err = false) {
   $("status").classList.toggle("err", err);
 }
 
-$("sample").addEventListener("click", () => {
+// Hero preview: the sample Overture, rendered
+$("preview").innerHTML = renderMarkdown(SAMPLE_OUTPUT);
+
+function loadSample() {
   for (const f of FIELDS) $(f).value = SAMPLE_INPUTS[f] || "";
   render(SAMPLE_OUTPUT);
   $("out").scrollTop = 0;
   status("Sample loaded. Everything in it is fictional. Add your key and press Write to generate a fresh one.");
+}
+$("sample").addEventListener("click", loadSample);
+$("cta-sample").addEventListener("click", () => setTimeout(loadSample, 50));
+
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "Enter") $("run").click();
 });
 
 function buildPrompt() {
@@ -85,7 +94,7 @@ function buildPrompt() {
 $("run").addEventListener("click", async () => {
   if (busy) return;
   const key = $("apikey").value.trim();
-  if (!key) { $("keybox").open = true; $("apikey").focus(); return status("Add your Claude API key first, or press Try the sample.", true); }
+  if (!key) { $("keybox").open = true; $("apikey").focus(); return status("Add your Claude API key first, or press Load the sample.", true); }
   if (!$("transcripts").value.trim() && !$("rfp").value.trim()) return status("Paste at least one transcript or the RFP.", true);
   if ($("remember").checked) store.set(KEY_STORE, key);
 
