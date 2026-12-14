@@ -1,0 +1,162 @@
+import { renderMarkdown } from "./md.js";
+import { SYSTEM_PROMPT, MODES } from "./prompt.js";
+import { SAMPLE_INPUTS, SAMPLE_OUTPUT } from "./sample.js";
+
+const $ = (id) => document.getElementById(id);
+const KEY_STORE = "etoile.apikey";
+const FIELDS = ["client", "meeting", "date", "transcripts", "rfp", "flow", "context"];
+let mode = "overture";
+let markdown = "";
+let busy = false;
+
+// Browser storage can be missing or blocked; never let it break the page.
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+
+// Mode picker
+for (const [id, m] of Object.entries(MODES)) {
+  const el = document.createElement("label");
+  el.className = "mode" + (id === mode ? " on" : "");
+  el.innerHTML = `<input type="radio" name="mode" value="${id}" ${id === mode ? "checked" : ""}/><b>${m.label}</b><span>${m.blurb}</span>`;
+  el.querySelector("input").addEventListener("change", () => {
+    mode = id;
+    document.querySelectorAll(".mode").forEach((n) => n.classList.toggle("on", n === el));
+    $("run").textContent = id === "overture" ? "Write the Overture" : id === "brief" ? "Brief me" : "Predict what's next";
+  });
+  $("modes").appendChild(el);
+}
+
+// Saved key
+const saved = store.get(KEY_STORE);
+if (saved) { $("apikey").value = saved; $("remember").checked = true; }
+else { $("keybox").open = true; }
+$("remember").addEventListener("change", (e) => {
+  if (e.target.checked && $("apikey").value) store.set(KEY_STORE, $("apikey").value.trim());
+  if (!e.target.checked) store.del(KEY_STORE);
+});
+
+// Transcript files
+$("files").addEventListener("change", async (e) => {
+  const parts = [];
+  for (const f of e.target.files) parts.push(`--- ${f.name} ---\n${await f.text()}`);
+  const t = $("transcripts");
+  t.value = [t.value.trim(), ...parts].filter(Boolean).join("\n\n");
+  e.target.value = "";
+});
+
+function render(md, streaming = false) {
+  markdown = md;
+  $("out").innerHTML = renderMarkdown(md);
+  if (streaming) $("out").lastElementChild?.classList.add("cursor");
+  const has = md.trim().length > 0;
+  $("copy").disabled = !has;
+  $("download").disabled = !has;
+}
+
+function status(msg, err = false) {
+  $("status").textContent = msg;
+  $("status").classList.toggle("err", err);
+}
+
+$("sample").addEventListener("click", () => {
+  for (const f of FIELDS) $(f).value = SAMPLE_INPUTS[f] || "";
+  render(SAMPLE_OUTPUT);
+  $("out").scrollTop = 0;
+  status("Sample loaded. Everything in it is fictional. Add your key and press Write to generate a fresh one.");
+});
+
+function buildPrompt() {
+  const v = Object.fromEntries(FIELDS.map((f) => [f, $(f).value.trim()]));
+  return [
+    `Client: ${v.client || "(not given)"}`,
+    `Meeting: ${v.meeting || "(not given)"}`,
+    `Date: ${v.date || "(not given)"}`,
+    `\n<executive_transcripts>\n${v.transcripts || "(none provided)"}\n</executive_transcripts>`,
+    `\n<rfp>\n${v.rfp || "(none provided)"}\n</rfp>`,
+    `\n<demo_flow>\n${v.flow || "(not provided — propose one and label it as an assumption)"}\n</demo_flow>`,
+    `\n<meeting_context>\n${v.context || "(not provided — assume a 45-minute demo and label it)"}\n</meeting_context>`,
+    `\nTask: ${MODES[mode].instruction}`,
+  ].join("\n");
+}
+
+$("run").addEventListener("click", async () => {
+  if (busy) return;
+  const key = $("apikey").value.trim();
+  if (!key) { $("keybox").open = true; $("apikey").focus(); return status("Add your Claude API key first, or press Try the sample.", true); }
+  if (!$("transcripts").value.trim() && !$("rfp").value.trim()) return status("Paste at least one transcript or the RFP.", true);
+  if ($("remember").checked) store.set(KEY_STORE, key);
+
+  busy = true; $("run").disabled = true;
+  status("Reading the room…");
+  render("", true);
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true",
+      },
+      body: JSON.stringify({
+        model: $("model").value,
+        max_tokens: 8000,
+        stream: true,
+        system: SYSTEM_PROMPT,
+        messages: [{ role: "user", content: buildPrompt() }],
+      }),
+    });
+    if (!res.ok) {
+      let msg = `Request failed (${res.status}).`;
+      try { msg = (await res.json()).error?.message || msg; } catch {}
+      if (res.status === 401) msg = "That API key wasn't accepted. Check it and try again.";
+      throw new Error(msg);
+    }
+    status("Writing…");
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "", text = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const lines = buf.split("\n");
+      buf = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith("data:")) continue;
+        let ev; try { ev = JSON.parse(line.slice(5)); } catch { continue; }
+        if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta") {
+          text += ev.delta.text;
+          render(text, true);
+        } else if (ev.type === "error") {
+          throw new Error(ev.error?.message || "The stream stopped early.");
+        }
+      }
+    }
+    render(text);
+    status("Done. Check every receipt against the source before the meeting.");
+  } catch (err) {
+    render(markdown);
+    status(err.message || String(err), true);
+  } finally {
+    busy = false; $("run").disabled = false;
+  }
+});
+
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(markdown); status("Copied as Markdown."); }
+  catch { status("Couldn't copy. Use Download instead.", true); }
+});
+
+$("download").addEventListener("click", () => {
+  const name = ($("client").value.trim() || "overture").replace(/[^\w\- ]+/g, "").replace(/\s+/g, "-").toLowerCase();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([markdown], { type: "text/markdown" }));
+  a.download = `etoile-${name}.md`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
