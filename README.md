@@ -4,7 +4,7 @@
 
 Étoile turns what a client's executives have said in public (podcasts, interviews, keynotes, earnings calls) and what they're actually buying (RFPs) into an **Overture**: a scene-by-scene demo talk track with a receipt for every line.
 
-Live: **[etoile-umber.vercel.app](https://etoile-umber.vercel.app)**
+Live: **[etoile-transcribe.vercel.app](https://etoile-transcribe.vercel.app)**
 
 ## What it does
 
