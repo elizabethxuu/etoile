@@ -61,8 +61,61 @@ function status(msg, err = false) {
   $("status").classList.toggle("err", err);
 }
 
-// Hero preview: the sample Overture, rendered
-$("preview").innerHTML = renderMarkdown(SAMPLE_OUTPUT);
+// Hero: what they said, and what you'll say back (fictional sample client)
+const PAIRS = [
+  {
+    said: "“A nurse navigator opens eleven screens to answer one question.”",
+    source: "Dana Okafor, CIO, on The Operating Room podcast, October 2026",
+    say: "“Dana, you said a nurse navigator opens eleven screens to answer one question. Let's answer one in a single screen.”",
+    scene: "Opening scene, on the Patient 360 screen",
+  },
+  {
+    said: "“I will not buy another silo.”",
+    source: "Dana Okafor, CIO, on The Operating Room podcast, October 2026",
+    say: "“Dana, you spent two years getting to one patient record. We're not here to give you a second one.”",
+    scene: "Scene three, on the record's Epic source badge",
+  },
+  {
+    said: "“We're targeting a fifteen percent reduction in avoidable no-shows next fiscal year.”",
+    source: "Marcus Bell, CFO, on the Q3 earnings call, November 2026",
+    say: "“Marcus set the target at fifteen percent. Here's how you'd watch it.”",
+    scene: "Final scene, on the no-show dashboard",
+  },
+];
+const stage = $("stage");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let current = 0, timer = null, paused = false;
+const dots = PAIRS.map((_, i) => {
+  const b = document.createElement("button");
+  b.setAttribute("role", "tab");
+  b.setAttribute("aria-label", `Example ${i + 1}`);
+  b.addEventListener("click", () => { show(i); restart(); });
+  $("dots").appendChild(b);
+  return b;
+});
+function show(i) {
+  const p = PAIRS[i];
+  const apply = () => {
+    $("said-quote").textContent = p.said;
+    $("said-source").textContent = p.source;
+    $("say-line").textContent = p.say;
+    $("say-scene").textContent = p.scene;
+    stage.classList.remove("swap");
+  };
+  dots.forEach((d, j) => d.setAttribute("aria-selected", String(j === i)));
+  current = i;
+  if (reduceMotion) return apply();
+  stage.classList.add("swap");
+  setTimeout(apply, 450);
+}
+function restart() {
+  clearInterval(timer);
+  if (!reduceMotion) timer = setInterval(() => { if (!paused) show((current + 1) % PAIRS.length); }, 6500);
+}
+stage.addEventListener("mouseenter", () => (paused = true));
+stage.addEventListener("mouseleave", () => (paused = false));
+dots[0].setAttribute("aria-selected", "true");
+restart();
 
 function loadSample() {
   for (const f of FIELDS) $(f).value = SAMPLE_INPUTS[f] || "";
