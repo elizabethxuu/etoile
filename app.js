@@ -340,6 +340,8 @@ async function refreshIntegrationStatus() {
       });
       document.querySelectorAll(`.integration-disconnect[data-provider="${provider}"]`).forEach(button => { button.hidden = !item.connected; });
     }
+    const webStatus = $("web-status");
+    if (webStatus) webStatus.textContent = data.publicWebConfigured ? "Configured" : "Setup required";
   } catch {
     integrationMessage("Integration status could not be loaded. Check that the site has deployed its API routes.", true);
   }
@@ -405,7 +407,7 @@ async function runConnectedSearch(inputId, resultsId) {
     }
     if (data.errors?.length) {
       const warning = document.createElement("p"); warning.className = "search-footnote";
-      warning.textContent = data.errors.map(e => providerNames[e.provider] + ": " + e.message).join(" · ");
+      warning.textContent = data.errors.map(e => (providerNames[e.provider] || e.provider) + ": " + e.message).join(" · ");
       output.append(warning);
     }
   } catch (error) {
