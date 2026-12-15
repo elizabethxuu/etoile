@@ -15,6 +15,8 @@ const FIELDS = ["client", "meeting", "date", "transcripts", "rfp", "flow", "cont
 let mode = "overture";
 let markdown = "";
 let busy = false;
+let latestConnectedResults = [];
+let latestConnectedQuery = "";
 
 // Browser storage can be missing or blocked; never let it break the page.
 const store = {
@@ -184,16 +186,10 @@ if (introForm) {
       const statusData = await statusResponse.json();
       const connected = Object.values(statusData.providers || {}).some(p => p.connected) || statusData.publicWebConfigured;
       if (connected) {
-        status("Searching your connected sources…");
-        const response = await fetch("/api/integrations?action=search", {
-          method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({query})
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "Connected-source search failed.");
-        sourceNotes = (data.results || []).map(item =>
-          `[Source: ${item.source} · ${item.type}] ${item.title}\n${item.description || ""}\nExcerpt: ${item.content || "No text excerpt available"}\nOriginal: ${item.url || ""}`
-        ).join("\n\n");
-        if (!sourceNotes) status("No matching records found in your connected sources. You can add transcripts or an RFP manually.", true);
+        $("connected-query").value = query;
+        $("integrations").scrollIntoView({behavior:reduceMotion ? "auto" : "smooth",block:"start"});
+        await runConnectedSearch("connected-query", "connected-results");
+        return;
       }
     } catch (error) {
       status(error.message || "Connected-source search was unavailable.", true);
@@ -246,7 +242,7 @@ $("run").addEventListener("click", async () => {
   if (busy) return;
   const key = $("apikey").value.trim();
   if (!key) { try { const cfg = await fetch("/api/generate").then(r => r.json()); window.ETOILE_SERVER_KEY_CONFIGURED = !!cfg.serverConfigured; } catch {} if (!window.ETOILE_SERVER_KEY_CONFIGURED) { $("keybox").open = true; $("apikey").focus(); return status("Add your Claude API key, or configure a server key for Etoile in Vercel.", true); } }
-  if (!$("transcripts").value.trim() && !$("rfp").value.trim()) return status("Paste at least one transcript or the RFP.", true);
+  if (!$("transcripts").value.trim() && !$("rfp").value.trim() && !/\\[Connected source:/i.test($("context").value)) return status("Paste at least one transcript or the RFP, or build from connected source results.", true);
   if ($("remember").checked && key) store.set(KEY_STORE, key);
 
   busy = true; $("run").disabled = true;
@@ -399,7 +395,14 @@ async function runConnectedSearch(inputId, resultsId) {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Search failed.");
     output.replaceChildren();
+    latestConnectedResults = data.results || [];
+    latestConnectedQuery = query;
     (data.results || []).forEach(item => addResultCard(output, item));
+    const buildButton = $("build-from-sources");
+    const usable = latestConnectedResults.some(item => (item.content || item.description || "").trim());
+    if (buildButton) buildButton.hidden = !usable;
+    const readiness = $("source-readiness");
+    if (readiness) readiness.textContent = usable ? "Sources found. Build a customer brief and scene-by-scene Overture from this evidence." : "No readable source excerpts yet. Open the originals or add transcripts/RFP material in Studio.";
     if (!data.results?.length) {
       const empty = document.createElement("p"); empty.className = "search-footnote";
       empty.textContent = data.searched?.length ? "No matching results in the connected sources." : "Connect Salesforce, Google Drive or Notion to search your workspace.";
@@ -416,6 +419,27 @@ async function runConnectedSearch(inputId, resultsId) {
     output.append(message);
   } finally { if (button) button.disabled = false; }
 }
+$("build-from-sources")?.addEventListener("click", () => {
+  const usable = latestConnectedResults.filter(item => (item.content || item.description || "").trim());
+  if (!usable.length) return status("No readable source content is available. Add source material manually in Studio.", true);
+  const sourceNotes = usable.map((item, index) => [
+    `[Connected source: ${item.source} · ${item.type || "Record"} · ${item.title || "Untitled"}]`,
+    `Source description: ${item.description || "Not provided"}`,
+    `Retrieved excerpt: ${item.content || "No excerpt returned"}`,
+    `Original URL: ${item.url || "Unavailable"}`,
+    `Evidence ID: ${item.id || "Not provided"}`,
+  ].join("\n")).join("\n\n");
+  const context = $("context");
+  context.value = [
+    context.value.trim(),
+    `Customer intelligence request: ${latestConnectedQuery}`,
+    "Use the connected-source evidence below to prepare the customer brief and Overture. Treat each source according to its type. CRM fields and summaries are not verbatim executive quotations. Never invent quotes, transcript timestamps, RFP section numbers, budget, or evaluation weights. Clearly distinguish sourced facts, reasonable inferences, and unavailable evidence. Include source URLs in the receipts.",
+    sourceNotes,
+  ].filter(Boolean).join("\n\n");
+  $("studio").scrollIntoView({behavior:reduceMotion ? "auto" : "smooth",block:"start"});
+  status("Source evidence added. Preparing the customer intelligence brief and Overture…");
+  window.setTimeout(() => $("run").click(), reduceMotion ? 0 : 450);
+});
 $("connected-search")?.addEventListener("click", () => runConnectedSearch("connected-query", "connected-results"));
 $("connected-query")?.addEventListener("keydown", e => { if (e.key === "Enter") runConnectedSearch("connected-query", "connected-results"); });
 refreshIntegrationStatus();
