@@ -2126,3 +2126,11 @@ input:focus,textarea:focus,select:focus { border-color:rgba(201,83,105,.58)!impo
   .integration-search .search-field-wrap { flex-wrap:wrap; }
   .integration-search .search-submit { width:100%;justify-content:center; }
 }
+
+
+/* Evidence-to-Overture action */
+#build-from-sources { margin-top:18px; }
+#build-from-sources[hidden] { display:none; }
+#source-readiness { margin-top:10px; }
+.connected-result { min-width:0; }
+.connected-result p { white-space:pre-wrap; overflow-wrap:anywhere; }
