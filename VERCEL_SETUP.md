@@ -89,7 +89,7 @@ After saving environment variables, trigger a new Vercel deployment. Then:
 - This is a pilot-grade, single-browser session model. It is not a substitute for user authentication, a managed token database, organization-level tenancy, audit logging, or enterprise access controls.
 - Disconnect clears the provider token cookie in that browser.
 - Search is read-only. No CRM, Drive, or Notion writes are implemented.
-- Public-web research is not implemented by these integrations.
+- Public-web research is separate from the OAuth connectors and is optional; it requires a configured Tavily API key.
 - Anthropic generation requests pass through `/api/generate`. A user-provided API key is forwarded for the request and not stored by the server. If `ANTHROPIC_API_KEY` is configured, it takes precedence.
 - Do not use production confidential, regulated, or customer-sensitive data until your security and legal review is complete.
 
