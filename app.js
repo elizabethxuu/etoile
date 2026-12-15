@@ -1,3 +1,10 @@
+fetch("/api/generate").then(r => r.json()).then(data => {
+  window.ETOILE_SERVER_KEY_CONFIGURED = !!data.serverConfigured;
+  if (window.ETOILE_SERVER_KEY_CONFIGURED) {
+    const keybox = $("keybox");
+    if (keybox) keybox.open = false;
+  }
+}).catch(() => { window.ETOILE_SERVER_KEY_CONFIGURED = false; });
 import { renderMarkdown } from "./md.js";
 import { SYSTEM_PROMPT, MODES } from "./prompt.js";
 import { SAMPLE_INPUTS, SAMPLE_OUTPUT } from "./sample.js";
@@ -238,24 +245,20 @@ function buildPrompt() {
 $("run").addEventListener("click", async () => {
   if (busy) return;
   const key = $("apikey").value.trim();
-  if (!key) { $("keybox").open = true; $("apikey").focus(); return status("Add your Claude API key first, or press Load the sample.", true); }
+  if (!key && !window.ETOILE_SERVER_KEY_CONFIGURED) { $("keybox").open = true; $("apikey").focus(); return status("Add your Claude API key, or configure a server key for Etoile in Vercel.", true); }
   if (!$("transcripts").value.trim() && !$("rfp").value.trim()) return status("Paste at least one transcript or the RFP.", true);
-  if ($("remember").checked) store.set(KEY_STORE, key);
+  if ($("remember").checked && key) store.set(KEY_STORE, key);
 
   busy = true; $("run").disabled = true;
   status("Reading the room…");
   render("", true);
 
   try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+    const res = await fetch("/api/generate", {
       method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": key,
-        "anthropic-version": "2023-06-01",
-        "anthropic-dangerous-direct-browser-access": "true",
-      },
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({
+        apiKey: key || undefined,
         model: $("model").value,
         max_tokens: 8000,
         stream: true,
