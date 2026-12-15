@@ -242,7 +242,7 @@ $("run").addEventListener("click", async () => {
   if (busy) return;
   const key = $("apikey").value.trim();
   if (!key) { try { const cfg = await fetch("/api/generate").then(r => r.json()); window.ETOILE_SERVER_KEY_CONFIGURED = !!cfg.serverConfigured; } catch {} if (!window.ETOILE_SERVER_KEY_CONFIGURED) { $("keybox").open = true; $("apikey").focus(); return status("Add your Claude API key, or configure a server key for Etoile in Vercel.", true); } }
-  if (!$("transcripts").value.trim() && !$("rfp").value.trim() && !/\\[Connected source:/i.test($("context").value)) return status("Paste at least one transcript or the RFP, or build from connected source results.", true);
+  if (!$("transcripts").value.trim() && !$("rfp").value.trim() && !/\[Connected source:/i.test($("context").value)) return status("Paste at least one transcript or the RFP, or build from connected source results.", true);
   if ($("remember").checked && key) store.set(KEY_STORE, key);
 
   busy = true; $("run").disabled = true;
