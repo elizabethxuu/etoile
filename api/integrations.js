@@ -162,7 +162,7 @@ async function searchNotion(tokens, query) {
       content = (blockData.results || []).map(block => {
         const value = block[block.type];
         return (value?.rich_text || value?.title || []).map(t => t.plain_text || t.text?.content || "").join("");
-      }).filter(Boolean).join("\\n").slice(0, 6000);
+      }).filter(Boolean).join("\n").slice(0, 6000);
     }
     return { source:"Notion", type:x.object, title, description:x.last_edited_time ? `Updated ${x.last_edited_time}` : "Workspace page", content, url:x.url, id:x.id };
   }));
