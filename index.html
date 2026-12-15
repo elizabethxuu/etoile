@@ -138,7 +138,7 @@
     <div class="window studio-window">
       <div class="window-bar">
         <span class="crumbs"><span class="muted">Studio</span><span class="sep">›</span>New Overture</span>
-        <span class="chips"><span class="chip">Runs in your browser</span></span>
+        <span class="chips"><span class="chip">Secure API connection</span></span>
       </div>
       <div class="desk">
         <section class="inputs" aria-label="Inputs">
@@ -177,7 +177,7 @@
 
           <details class="key" id="keybox">
             <summary>Your Claude API key</summary>
-            <p class="hint">Requests go straight from your browser to Anthropic. Your key is never sent anywhere else, and it's saved on this device only if you tick the box. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
+            <p class="hint">Your key is sent to Étoile's server for one request and forwarded to Anthropic. Étoile does not store it. If you choose Remember, it is saved in this browser only. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
             <div class="row2">
               <label>API key<input id="apikey" type="password" autocomplete="off" placeholder="sk-ant-…" /></label>
               <label>Model
@@ -228,8 +228,8 @@
 
   <section class="trust" id="privacy">
     <div><h4>Never invents a quote</h4><p>Every hook traces to a quote or an RFP section, and anything without a source is marked inferred.</p></div>
-    <div><h4>Your key stays with you</h4><p>There's no server and no database. Requests go from your browser straight to Anthropic.</p></div>
-    <div><h4>Browser-first by design</h4><p>Your workspace runs in your browser. Generation requests go directly to Anthropic; review its data terms before sharing confidential material.</p></div>
+    <div><h4>Your key is not stored</h4><p>There's no server and no database. Requests go from your browser straight to Anthropic.</p></div>
+    <div><h4>Browser-first by design</h4><p>Generation requests pass through Étoile's server API and are forwarded to Anthropic. Review Anthropic's data terms and your organization's policies before sharing confidential material.</p></div>
     <div><h4>Ready to use</h4><p>Copy your Overture as Markdown or download it, then drop it into your notes or deck.</p></div>
   </section>
 
