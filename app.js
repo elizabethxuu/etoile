@@ -182,7 +182,7 @@ if (introForm) {
     try {
       const statusResponse = await fetch("/api/integrations?action=status");
       const statusData = await statusResponse.json();
-      const connected = Object.values(statusData.providers || {}).some(p => p.connected);
+      const connected = Object.values(statusData.providers || {}).some(p => p.connected) || statusData.publicWebConfigured;
       if (connected) {
         status("Searching your connected sources…");
         const response = await fetch("/api/integrations?action=search", {
@@ -319,7 +319,7 @@ $("download").addEventListener("click", () => {
 
 
 // Connected-source integrations: OAuth is completed by the server, never in the browser.
-const providerNames = { salesforce:"Salesforce", google:"Google Drive", notion:"Notion" };
+const providerNames = { salesforce:"Salesforce", google:"Google Drive", notion:"Notion", web:"Public web" };
 function integrationMessage(message, isError = false) {
   const el = $("integration-message");
   if (!el) return;
