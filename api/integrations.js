@@ -99,12 +99,24 @@ async function refresh(provider, tokens) {
 }
 async function searchSalesforce(tokens, query) {
   const q = safeText(query);
-  const soql = `SELECT Id, Name, Industry, Website, Description FROM Account WHERE Name LIKE '%${q}%' OR Description LIKE '%${q}%' LIMIT 10`;
-  const url = `${tokens.instance_url}/services/data/${API_VERSION}/query?q=${encodeURIComponent(soql)}`;
-  const r = await fetch(url, { headers: { Authorization: `Bearer ${tokens.access_token}` } });
-  const d = await r.json();
-  if (!r.ok) throw new Error(d[0]?.message || "Salesforce search failed.");
-  return (d.records || []).map(x => ({ source:"Salesforce", type:"Account", title:x.Name, description:[x.Industry,x.Website,x.Description].filter(Boolean).join(" · "), content:x.Description || "", url:`${tokens.instance_url}/${x.Id}`, id:x.Id }));
+  const headers = { Authorization: `Bearer ${tokens.access_token}` };
+  const accountSoql = `SELECT Id, Name, Industry, Website, Description FROM Account WHERE Name LIKE '%${q}%' OR Description LIKE '%${q}%' LIMIT 10`;
+  const opportunitySoql = `SELECT Id, Name, StageName, Amount, CloseDate, Description, Account.Name FROM Opportunity WHERE Name LIKE '%${q}%' OR Description LIKE '%${q}%' OR Account.Name LIKE '%${q}%' LIMIT 10`;
+  const querySalesforce = async soql => {
+    const url = `${tokens.instance_url}/services/data/${API_VERSION}/query?q=${encodeURIComponent(soql)}`;
+    const response = await fetch(url, { headers });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data[0]?.message || "Salesforce query failed.");
+    return data.records || [];
+  };
+  const [accounts, opportunities] = await Promise.all([
+    querySalesforce(accountSoql),
+    querySalesforce(opportunitySoql).catch(() => []),
+  ]);
+  return [
+    ...accounts.map(x => ({ source:"Salesforce", type:"Account", title:x.Name, description:[x.Industry,x.Website,x.Description].filter(Boolean).join(" · "), content:x.Description || "", url:`${tokens.instance_url}/${x.Id}`, id:x.Id })),
+    ...opportunities.map(x => ({ source:"Salesforce", type:"Opportunity", title:x.Name, description:[x.Account?.Name,x.StageName,x.Amount != null ? `Amount: ${x.Amount}` : "",x.CloseDate ? `Close: ${x.CloseDate}` : "",x.Description].filter(Boolean).join(" · "), content:x.Description || "", url:`${tokens.instance_url}/${x.Id}`, id:x.Id })),
+  ];
 }
 async function searchGoogle(tokens, query) {
   const q = safeText(query).replace(/'/g, "\\'");
