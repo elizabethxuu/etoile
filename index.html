@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Etoile - your go-to AI for demos</title>
   <meta name="description" content="Etoile turns executive insights, customer transcripts and RFPs into compelling, source-backed demo narratives. Your go-to AI for demos." />
-  <meta name="theme-color" content="#fcfcfe" />
+  <meta name="theme-color" content="#fffaf6" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://etoile-transcribe.vercel.app/" />
   <meta property="og:title" content="Etoile - your go-to AI for demos" />
@@ -17,12 +17,12 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400;1,6..96,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <nav class="nav">
-    <a class="wordmark" href="#top">Etoile</a>
+    <a class="brand" href="#top" aria-label="Etoile home"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5 24.7 15.3 37.5 20 24.7 24.7 20 37.5 15.3 24.7 2.5 20 15.3 15.3Z" fill="currentColor"/><circle cx="20" cy="20" r="3.2" fill="#fffaf6"/></svg><span>etoile</span></a>
     <div class="links">
       <a href="#how">How it works</a>
       <a href="#privacy">Privacy</a>
@@ -31,17 +31,28 @@
   </nav>
 
   <header class="hero" id="top">
-    <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="hero-copy">
-      <a class="tag" href="#studio" id="tag-sample"><span>AI for high-stakes demos</span><span class="tag-link">Explore Etoile ↗</span></a>
-      <h1><span>Know the Room.</span><span>Shape the Story.</span><span>Own the Demo.</span><span class="hero-accent">Every Detail.</span></h1>
-      <p class="lede">Turn executive insights, customer transcripts and RFPs into a demo narrative built around what matters. Every recommendation grounded in a source. Every moment made to land.</p>
-      <div class="hero-actions"><a class="pill dark big" href="#studio" id="cta-sample">Create your Overture <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="#how">See how it works</a></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> DEMO INTELLIGENCE PLATFORM</p>
+        <h1>Make every demo<br/><span>mean something.</span></h1>
+        <p class="lede">Etoile turns executive conversations and buying requirements into a demo strategy your team can act on — with a source behind every signal.</p>
+        <div class="hero-actions"><a class="pill dark big" href="#studio">Build your Overture <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="#platform">Explore the platform <span aria-hidden="true">↓</span></a></div>
+        <div class="hero-proof"><span><b>01</b> Understand the room</span><span><b>02</b> Find the buying signal</span><span><b>03</b> Shape the story</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of Etoile's demo intelligence workflow">
+        <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+        <div class="visual-core"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 29.5 18.5 45 24 29.5 29.5 24 45 18.5 29.5 3 24 18.5 18.5Z" fill="currentColor"/></svg><span>ETOILE<br/>INTELLIGENCE</span></div>
+        <div class="signal-card signal-top"><span class="signal-icon">↗</span><div><small>EXECUTIVE SIGNAL</small><b>“One connected view.”</b><span>Source · CIO interview</span></div></div>
+        <div class="signal-card signal-right"><span class="signal-icon">◎</span><div><small>BUYING PRIORITY</small><b>Unified workspace</b><span>RFP · Section 2.1</span></div></div>
+        <div class="signal-card signal-bottom"><span class="signal-icon">✳</span><div><small>DEMO MOMENT</small><b>Lead with Patient 360</b><span>Scene 01 · 6 minutes</span></div></div>
+        <span class="visual-caption">FROM SIGNAL TO STORY</span>
+      </div>
     </div>
-    <div class="hero-caption" aria-hidden="true"><span>INTELLIGENCE, COMPOSED.</span><span>ETOILE · AI DEMO PARTNER</span></div>
+    <div class="hero-bottomline"><span>INTELLIGENCE FOR HIGH-STAKES DEMOS</span><span>RESEARCH · STRATEGY · STORYTELLING</span></div>
   </header>
 
-  <section class="showcase" aria-label="Example">
+  <section class="showcase" id="platform" aria-label="Example"><div class="section-intro"><p class="eyebrow">THE PLATFORM</p><h2>From scattered signals<br/><span>to one clear story.</span></h2><p>Know what matters before you share your screen. Etoile connects what leaders say, what procurement asks for, and what your product can prove.</p></div>
     <div class="window" id="stage" aria-live="polite">
       <div class="window-bar">
         <span class="crumbs"><span class="muted">Overtures</span><span class="sep">›</span>Meridian Health, finalist demo</span>
@@ -67,7 +78,7 @@
   </section>
 
   <section class="how" id="how">
-    <h2><span>From customer intelligence</span> <span class="soft">to a demo story worth remembering.</span></h2>
+    <p class="eyebrow">HOW ETOILE WORKS</p><h2>Four moves. One sharper demo.</h2><p class="section-lede">A repeatable workflow that turns research into a confident, evidence-backed narrative.</p>
     <ol class="passes">
       <li><h3>Read the room</h3><p>Each executive's priorities, pain points and favorite phrases, each with the exact quote, source and date.</p></li>
       <li><h3>Follow the money</h3><p>The RFP's must-have requirements, evaluation weights, timeline and named systems, by section number.</p></li>
@@ -88,7 +99,7 @@
   </section>
 
   <main class="studio" id="studio">
-    <h2><span>Write an Overture.</span> <span class="soft">Paste, choose a mode, and press Write.</span></h2>
+    <p class="eyebrow">ETOILE STUDIO</p><h2>Build your next Overture.</h2><p class="section-lede">Bring the source material. Choose the depth you need. Leave with a talk track your team can rehearse.</p>
     <div class="window studio-window">
       <div class="window-bar">
         <span class="crumbs"><span class="muted">Studio</span><span class="sep">›</span>New Overture</span>
@@ -182,17 +193,17 @@
   <section class="trust" id="privacy">
     <div><h4>Never invents a quote</h4><p>Every hook traces to a quote or an RFP section, and anything without a source is marked inferred.</p></div>
     <div><h4>Your key stays with you</h4><p>There's no server and no database. Requests go from your browser straight to Anthropic.</p></div>
-    <div><h4>Safe for confidential work</h4><p>Étoile stores and logs nothing you paste. Close the tab and it's gone.</p></div>
+    <div><h4>Browser-first by design</h4><p>Your workspace runs in your browser. Generation requests go directly to Anthropic; review its data terms before sharing confidential material.</p></div>
     <div><h4>Ready to use</h4><p>Copy your Overture as Markdown or download it, then drop it into your notes or deck.</p></div>
   </section>
 
   <footer>
     <div class="foot-top">
       <p class="foot-line"><span>Demo talk tracks</span> <span class="soft">from what executives actually said.</span></p>
-      <span class="wordmark">Etoile</span>
+      <span class="brand brand-footer"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5 24.7 15.3 37.5 20 24.7 24.7 20 37.5 15.3 24.7 2.5 20 15.3 15.3Z" fill="currentColor"/><circle cx="20" cy="20" r="3.2" fill="#fffaf6"/></svg><span>etoile</span></span>
     </div>
     <div class="foot-bottom">
-      <span>The sample client is fictional.</span>
+      <span>Built for the moments that matter.</span><span>© Etoile</span>
     </div>
   </footer>
 
