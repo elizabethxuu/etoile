@@ -230,7 +230,8 @@ export default async function handler(req, res) {
       const query = String(req.body?.query || "").trim();
       if (query.length < 2) return json(res, 400, { error:"Enter at least two characters to search connected sources." });
       const results = [], errors = [];
-      if (process.env.TAVILY_API_KEY) { try { results.push(...await searchPublicWeb(query)); } catch (e) { errors.push({provider:"web",message:e.message}); } }\n      for (const p of valid) {
+      if (process.env.TAVILY_API_KEY) { try { results.push(...await searchPublicWeb(query)); } catch (e) { errors.push({provider:"web",message:e.message}); } }
+      for (const p of valid) {
         let tokens = readTokens(req, p);
         if (!tokens?.access_token) continue;
         try {
