@@ -843,3 +843,66 @@ input:focus,textarea:focus,select:focus { box-shadow:0 0 0 4px rgba(232,120,66,.
 @media(prefers-reduced-motion:reduce) {
   .glass-search,.search-submit,.search-suggestions button { transition:none; }
 }
+
+
+/* Restore Etoile's signature coral palette across the AI-search introduction.
+   Preserve the current Bodoni Moda wordmark and Inter interface typography. */
+:root {
+  --coral:#e45d68;
+  --coral-deep:#b9364b;
+  --orange:#e45d68;
+  --orange-dark:#b9364b;
+  --amber:#f2a0a0;
+}
+.brand-mark,.eyebrow-dot {
+  color:#e45d68;
+  background-color:#e45d68;
+}
+.hero {
+  background:
+    radial-gradient(ellipse 42% 54% at 7% 66%,rgba(207,194,255,.38),transparent 74%),
+    radial-gradient(ellipse 36% 46% at 94% 23%,rgba(255,190,190,.48),transparent 76%),
+    radial-gradient(ellipse 30% 36% at 78% 96%,rgba(244,178,197,.34),transparent 78%),
+    linear-gradient(115deg,#fffdfd 0%,#fff9fa 48%,#fff0f0 100%);
+}
+.intro-copy .eyebrow { color:#9b7279; }
+.eyebrow-dot { background:#e45d68;box-shadow:0 0 0 4px rgba(228,93,104,.14); }
+.intro-copy h1 span {
+  background:linear-gradient(95deg,#85808f 4%,#e87983 58%,#bd3e59 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.glass-search {
+  background:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,244,246,.66));
+  box-shadow:0 28px 85px rgba(133,68,91,.12),0 5px 20px rgba(220,112,132,.07),inset 0 1px 0 #fff;
+}
+.glass-search:focus-within {
+  box-shadow:0 34px 95px rgba(133,68,91,.16),0 0 0 4px rgba(228,93,104,.09),inset 0 1px 0 #fff;
+}
+.search-topline { color:#ad6975; }
+.search-spark {
+  background:linear-gradient(145deg,#f5a1a2,#df5968);
+  box-shadow:0 4px 10px rgba(205,75,95,.2);
+}
+.search-private i { background:#df7882;box-shadow:0 0 0 3px rgba(223,120,130,.13); }
+.search-field-wrap { border-color:rgba(187,105,125,.17); }
+.search-icon { color:#d76575; }
+.search-suggestions button { border-color:rgba(191,112,130,.18);color:#8e6973; }
+.search-suggestions button:hover,.search-suggestions button:focus-visible {
+  border-color:rgba(219,100,121,.42);background:#fff4f5;color:#b9364b;
+}
+.agent-node-icon { background:linear-gradient(145deg,#fff0f1,#f8dfe5);color:#d76575; }
+.agent-node small,.agent-proof span { color:#c66b79; }
+.node-check,.node-arrow { color:#c76b7b; }
+.agent-node-final {
+  background:linear-gradient(130deg,rgba(255,255,255,.86),rgba(255,235,239,.72));
+  border-color:rgba(228,120,145,.2);
+}
+.agent-connector {
+  background:linear-gradient(90deg,rgba(215,120,145,.18),rgba(215,120,145,.65),rgba(215,120,145,.18));
+}
+.how > .eyebrow,.studio > .eyebrow,.section-intro .eyebrow,.passes h3 { color:#bd5366; }
+.q2 { background:linear-gradient(135deg,#fbe9ee,#f6eaf2); }
+.q3 { background:linear-gradient(135deg,#fff0f0,#f8edf4); }
+.chip.ok { background:#fbe9ed;color:#b94c62; }
+input:hover,textarea:hover,select:hover { border-color:rgba(218,100,121,.4); }
+input:focus,textarea:focus,select:focus { box-shadow:0 0 0 4px rgba(228,93,104,.11); }
