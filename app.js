@@ -161,6 +161,31 @@ if (glass) {
 }
 restart();
 
+// The glass intro is a guided entry point into the existing Studio workflow.
+// It does not pretend to search the web: the prompt is carried into the AI brief.
+const introForm = $("intro-search-form");
+if (introForm) {
+  const introQuery = $("intro-query");
+  introForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const query = introQuery.value.trim();
+    if (!query) { introQuery.focus(); return; }
+    const context = $("context");
+    context.value = [context.value.trim(), query].filter(Boolean).join("\\n\\n");
+    $("studio").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
+    window.setTimeout(() => {
+      context.focus({preventScroll:true});
+      status("Your question is in the meeting brief. Add transcripts or an RFP, then choose what Etoile should prepare.");
+    }, reduceMotion ? 0 : 500);
+  });
+  introForm.querySelectorAll("[data-query]").forEach((button) => {
+    button.addEventListener("click", () => {
+      introQuery.value = button.dataset.query;
+      introQuery.focus();
+    });
+  });
+}
+
 function loadSample() {
   for (const f of FIELDS) $(f).value = SAMPLE_INPUTS[f] || "";
   render(SAMPLE_OUTPUT);
