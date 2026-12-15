@@ -104,7 +104,7 @@ async function searchSalesforce(tokens, query) {
   const r = await fetch(url, { headers: { Authorization: `Bearer ${tokens.access_token}` } });
   const d = await r.json();
   if (!r.ok) throw new Error(d[0]?.message || "Salesforce search failed.");
-  return (d.records || []).map(x => ({ source:"Salesforce", type:"Account", title:x.Name, description:[x.Industry,x.Website,x.Description].filter(Boolean).join(" · "), url:`${tokens.instance_url}/${x.Id}`, id:x.Id }));
+  return (d.records || []).map(x => ({ source:"Salesforce", type:"Account", title:x.Name, description:[x.Industry,x.Website,x.Description].filter(Boolean).join(" · "), content:x.Description || "", url:`${tokens.instance_url}/${x.Id}`, id:x.Id }));
 }
 async function searchGoogle(tokens, query) {
   const q = safeText(query).replace(/'/g, "\\'");
@@ -112,7 +112,17 @@ async function searchGoogle(tokens, query) {
   const r = await fetch(`https://www.googleapis.com/drive/v3/files?${params}`, { headers:{Authorization:`Bearer ${tokens.access_token}`} });
   const d = await r.json();
   if (!r.ok) throw new Error(d.error?.message || "Google Drive search failed.");
-  return (d.files || []).map(x => ({ source:"Google Drive", type:x.mimeType, title:x.name, description:x.description || `Updated ${x.modifiedTime || "recently"}`, url:x.webViewLink || `https://drive.google.com/open?id=${x.id}`, id:x.id }));
+  return Promise.all((d.files || []).map(async x => {
+    let content = "";
+    if (x.mimeType === "application/vnd.google-apps.document") {
+      const doc = await fetch(`https://www.googleapis.com/drive/v3/files/${x.id}/export?mimeType=text%2Fplain`, {headers:{Authorization:`Bearer ${tokens.access_token}`}});
+      if (doc.ok) content = (await doc.text()).slice(0, 6000);
+    } else if (x.mimeType === "text/plain" || x.mimeType === "text/markdown") {
+      const file = await fetch(`https://www.googleapis.com/drive/v3/files/${x.id}?alt=media`, {headers:{Authorization:`Bearer ${tokens.access_token}`}});
+      if (file.ok) content = (await file.text()).slice(0, 6000);
+    }
+    return { source:"Google Drive", type:x.mimeType, title:x.name, description:x.description || `Updated ${x.modifiedTime || "recently"}`, content, url:x.webViewLink || `https://drive.google.com/open?id=${x.id}`, id:x.id };
+  }));
 }
 async function searchNotion(tokens, query) {
   const r = await fetch("https://api.notion.com/v1/search", {
@@ -121,10 +131,19 @@ async function searchNotion(tokens, query) {
   });
   const d = await r.json();
   if (!r.ok) throw new Error(d.message || "Notion search failed.");
-  return (d.results || []).map(x => {
+  return Promise.all((d.results || []).map(async x => {
     const title = (x.title || x.properties?.title?.title || x.properties?.Name?.title || []).map(t => t.plain_text).join("") || "Untitled page";
-    return { source:"Notion", type:x.object, title, description:x.last_edited_time ? `Updated ${x.last_edited_time}` : "Workspace page", url:x.url, id:x.id };
-  });
+    let content = "";
+    const blocks = await fetch(`https://api.notion.com/v1/blocks/${x.id}/children?page_size=50`, {headers:{Authorization:`Bearer ${tokens.access_token}`,"Notion-Version":"2022-06-28"}});
+    if (blocks.ok) {
+      const blockData = await blocks.json();
+      content = (blockData.results || []).map(block => {
+        const value = block[block.type];
+        return (value?.rich_text || value?.title || []).map(t => t.plain_text || t.text?.content || "").join("");
+      }).filter(Boolean).join("\\n").slice(0, 6000);
+    }
+    return { source:"Notion", type:x.object, title, description:x.last_edited_time ? `Updated ${x.last_edited_time}` : "Workspace page", content, url:x.url, id:x.id };
+  }));
 }
 
 export default async function handler(req, res) {
