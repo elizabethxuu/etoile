@@ -50,7 +50,7 @@ Built by [Elizabeth Xu](https://www.elizabeth-xu.com).
 
 ## Connected sources (MVP)
 
-Étoile can connect to Salesforce, Google Drive and Notion through OAuth. It searches Salesforce Accounts, Google Drive metadata plus Google Docs/plain-text excerpts, Notion pages shared with the integration, and optional public-web results via Tavily. Search results can be added to the Studio meeting context with links back to the originals.
+Étoile can connect to Salesforce, Google Drive and Notion through OAuth. It searches Salesforce Accounts and Opportunities, Google Drive metadata plus Google Docs/plain-text excerpts, Notion pages shared with the integration, and optional public-web results via Tavily. Search results can be added to the Studio meeting context with links back to the originals.
 
 The current integration implementation is read-only. It does not create or update CRM records, Notion pages, or Drive files. Public-web research is optional and requires a configured Tavily API key. See [VERCEL_SETUP.md](./VERCEL_SETUP.md) for the required OAuth credentials and redirect URI.
 
