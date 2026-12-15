@@ -171,7 +171,7 @@ if (introForm) {
     const query = introQuery.value.trim();
     if (!query) { introQuery.focus(); return; }
     const context = $("context");
-    context.value = [context.value.trim(), query].filter(Boolean).join("\\n\\n");
+    context.value = [context.value.trim(), query].filter(Boolean).join("\n\n");
     $("studio").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
     window.setTimeout(() => {
       context.focus({preventScroll:true});
@@ -193,8 +193,8 @@ function loadSample() {
   status("Sample loaded. Everything in it is fictional. Add your key and press Write to generate a fresh one.");
 }
 $("sample").addEventListener("click", loadSample);
-$("cta-sample").addEventListener("click", () => setTimeout(loadSample, 50));
-$("tag-sample").addEventListener("click", () => setTimeout(loadSample, 50));
+$("cta-sample")?.addEventListener("click", () => setTimeout(loadSample, 50));
+$("tag-sample")?.addEventListener("click", () => setTimeout(loadSample, 50));
 
 document.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key === "Enter") $("run").click();
