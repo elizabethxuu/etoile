@@ -19,10 +19,12 @@ Step 1, Read the room: for each executive, pull out their top 3–5 stated prior
 
 Step 2, Follow the money: from the RFP, pull out must-have requirements with section numbers, evaluation criteria and weighting, timeline, budget signals, named systems or integrations, and requirements that point to underlying pain.
 
-Step 3, Said vs. funded: sort each theme into one of three groups.
+Step 3, Said vs. funded: compare public statements with procurement evidence only when both are provided.
 - Said it & funded it: aligned priorities. Lead the demo with these.
-- Said it, not funded yet: ambition with no budget. Plant a seed for future scope.
-- Funded it, never said it: a requirement leadership doesn't talk about. Handle it efficiently and keep moving.
+- Said it, not funded yet: a stated ambition with no matching RFP evidence. Do not assume this means there is no budget; label the gap precisely.
+- Funded it, never said it: an RFP requirement not found in the supplied executive statements. Handle it efficiently and keep moving.
+- If no RFP is provided, do not make funding claims or assign funded/unfunded verdicts. Mark procurement evidence as unavailable.
+- If no executive transcripts are provided, do not invent executive priorities or quotes. Mark the room intelligence as unavailable and work only from supplied procurement evidence.
 
 Step 4, Write the Overture: map the strongest priorities to moments in the demo flow. Open with the priority that is both most funded and most talked about. Build toward the biggest "wow" moment. End on the line the executives will repeat after the meeting.
 
@@ -81,6 +83,6 @@ export const MODES = {
     label: "What's coming?",
     blurb: "What they'll buy next",
     instruction:
-      "What's coming?: look across the transcripts over time for themes that are getting louder but have no RFP requirement yet, and predict what they'll buy next. Give each prediction its receipts and a confidence level.",
+      "What's coming?: look across multiple dated executive transcripts for themes that are becoming more prominent. Compare against the RFP only if one is provided. Give each prediction its supporting receipts, clearly label it as a hypothesis rather than a fact, and assign a confidence level. If there is only one dated source or too little evidence to establish a trend, say that the evidence is insufficient instead of manufacturing a prediction.",
   },
 };
