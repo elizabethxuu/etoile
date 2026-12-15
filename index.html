@@ -176,10 +176,10 @@
           </fieldset>
 
           <details class="key" id="keybox">
-            <summary>Your Claude API key</summary>
-            <p class="hint">Your key is sent to Étoile's server for one request and forwarded to Anthropic. Étoile does not store it. If you choose Remember, it is saved in this browser only. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
+            <summary>Generation API key (optional if Étoile is configured)</summary>
+            <p class="hint">If Étoile has a server-managed Anthropic key, you can leave this blank. Otherwise your key is sent to Étoile's server for one request and forwarded to Anthropic; Étoile does not store it. If you choose Remember, it is saved in this browser only. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
             <div class="row2">
-              <label>API key<input id="apikey" type="password" autocomplete="off" placeholder="sk-ant-…" /></label>
+              <label>API key<input id="apikey" type="password" autocomplete="off" placeholder="Optional when server key is configured" /></label>
               <label>Model
                 <select id="model">
                   <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
