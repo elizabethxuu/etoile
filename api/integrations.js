@@ -184,11 +184,12 @@ export default async function handler(req, res) {
       return redirect(res, auth.toString());
     }
     if (action === "callback" && req.method === "GET") {
-      const p = req.query.provider;
-      if (!valid.includes(p)) return json(res, 400, { error:"Unknown provider." });
-      const pending = unseal(cookies(req)[COOKIE_PREFIX + p]);
+      const jar = cookies(req);
+      const p = valid.find(candidate => unseal(jar[COOKIE_PREFIX + candidate])?.state === req.query.state);
+      if (!p) return redirect(res, `${appUrl(req)}/?integration_error=invalid_state`);
+      const pending = unseal(jar[COOKIE_PREFIX + p]);
       clearCookie(res, COOKIE_PREFIX + p);
-      if (!pending || pending.state !== req.query.state || Date.now() - pending.created_at > 600000) return redirect(res, `${appUrl(req)}/?integration_error=invalid_state`);
+      if (!pending || Date.now() - pending.created_at > 600000) return redirect(res, `${appUrl(req)}/?integration_error=invalid_state`);
       if (req.query.error) return redirect(res, `${appUrl(req)}/?integration_error=${encodeURIComponent(req.query.error)}`);
       try {
         const tokens = await exchange(p, req.query.code, pending.verifier, req);
