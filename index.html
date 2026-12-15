@@ -32,37 +32,52 @@
 
   <header class="hero" id="top">
     <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> DEMO INTELLIGENCE PLATFORM</p>
-        <h1>Make every demo<br/><span>mean something.</span></h1>
-        <p class="lede">Etoile turns executive conversations and buying requirements into a demo strategy your team can act on — with a source behind every signal.</p>
-        <div class="hero-actions"><a class="pill dark big" id="cta-sample" href="#studio">Build your Overture <span aria-hidden="true">↗</span></a><a class="hero-secondary" id="tag-sample" href="#platform">Explore the platform <span aria-hidden="true">↓</span></a></div>
-        <div class="hero-proof"><span><b>01</b> Understand the room</span><span><b>02</b> Find the buying signal</span><span><b>03</b> Shape the story</span></div>
+    <div class="intro-inner">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> THE INTELLIGENCE LAYER FOR HIGH-STAKES DEMOS</p>
+        <h1>Walk into the demo<br/><span>already knowing what matters.</span></h1>
+        <p class="lede">Etoile connects what executives say, what buyers ask for, and what your product can prove — then shapes it into a story worth showing.</p>
       </div>
-      <div class="hero-visual" id="hero-glass" aria-label="Interactive preview of Etoile turning customer signals into a demo story">
-        <div class="glass-halo" aria-hidden="true"></div>
-        <div class="glass-orbit orbit-a" aria-hidden="true"></div><div class="glass-orbit orbit-b" aria-hidden="true"></div>
-        <div class="glass-console">
-          <div class="console-top"><span class="console-brand"><span class="mini-star">✳</span> etoile intelligence</span><span class="live-indicator"><i></i> LIVE PREVIEW</span></div>
-          <div class="console-heading"><span>YOUR DEMO, IN FOCUS</span><b id="glass-step">01 / 03</b></div>
-          <div class="glass-main">
-            <div class="glass-signal-icon" id="glass-icon">✧</div>
-            <div class="glass-copy"><small id="glass-label">EXECUTIVE SIGNAL</small><h3 id="glass-title">One connected view.</h3><p id="glass-description">A priority surfaced from the leadership conversation.</p></div>
+
+      <form class="glass-search" id="intro-search-form">
+        <div class="search-topline"><span class="search-spark">✳</span><span>ASK ÉTOILE</span><span class="search-private"><i></i> PRIVATE BY DESIGN</span></div>
+        <label class="search-label" for="intro-query">What are you preparing for?</label>
+        <div class="search-field-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="intro-query" type="text" autocomplete="off" placeholder="Help me prepare for a finalist demo with Acme…" />
+          <button class="search-submit" type="submit" aria-label="Prepare your demo brief"> <span>Prepare</span><b>↗</b></button>
+        </div>
+        <div class="search-suggestions">
+          <span>TRY</span>
+          <button type="button" data-query="Find the buying signals in this opportunity and help me shape the opening.">Find buying signals</button>
+          <button type="button" data-query="Help me prepare an executive briefing before the customer meeting.">Brief me before a meeting</button>
+          <button type="button" data-query="Turn the RFP and executive interviews into a scene-by-scene demo.">Build an Overture</button>
+        </div>
+        <p class="search-footnote">Start with a question. Add transcripts and an RFP in Studio to generate source-backed intelligence.</p>
+      </form>
+
+      <div class="agent-preview" aria-label="Illustrative Etoile workflow">
+        <div class="agent-preview-head"><span>HOW ÉTOILE THINKS</span><span class="preview-tag">ILLUSTRATIVE WORKFLOW</span></div>
+        <div class="agent-flow">
+          <div class="agent-node">
+            <span class="agent-node-icon">⌕</span>
+            <span><small>01 · UNDERSTAND</small><b>Read the room</b><em>Transcripts &amp; context</em></span>
+            <i class="node-check">✓</i>
           </div>
-          <div class="glass-source"><span class="source-dot"></span><span id="glass-source">Source · CIO interview · 04:12</span><span class="source-check">✓ cited</span></div>
-          <div class="glass-divider"></div>
-          <div class="glass-result-label">HOW TO BRING IT INTO THE DEMO</div>
-          <p class="glass-result" id="glass-result">Open with the unified workspace. Show how one question gets one clear answer.</p>
-          <div class="glass-controls" role="tablist" aria-label="Explore the intelligence preview">
-            <button class="glass-tab active" type="button" role="tab" aria-selected="true" data-glass="0"><span>01</span> Listen</button>
-            <button class="glass-tab" type="button" role="tab" aria-selected="false" data-glass="1"><span>02</span> Prioritize</button>
-            <button class="glass-tab" type="button" role="tab" aria-selected="false" data-glass="2"><span>03</span> Compose</button>
+          <span class="agent-connector"></span>
+          <div class="agent-node">
+            <span class="agent-node-icon">✳</span>
+            <span><small>02 · CONNECT</small><b>Find the signal</b><em>Quotes, requirements &amp; evidence</em></span>
+            <i class="node-check">✓</i>
+          </div>
+          <span class="agent-connector"></span>
+          <div class="agent-node agent-node-final">
+            <span class="agent-node-icon">↗</span>
+            <span><small>03 · CREATE</small><b>Compose the Overture</b><em>A demo story your team can rehearse</em></span>
+            <i class="node-arrow">↗</i>
           </div>
         </div>
-        <div class="glass-float float-one"><span class="float-icon">↗</span><span><small>BUYING SIGNAL</small><b>Less friction</b></span><i>+1</i></div>
-        <div class="glass-float float-two"><span class="float-icon">✳</span><span><small>DEMO MOMENT</small><b>Patient 360</b></span></div>
-        <span class="visual-caption">FROM SIGNAL TO STORY</span>
+        <div class="agent-proof"><span>✧</span> Every insight stays connected to its source.</div>
       </div>
     </div>
     <div class="hero-bottomline"><span>INTELLIGENCE FOR HIGH-STAKES DEMOS</span><span>RESEARCH · STRATEGY · STORYTELLING</span></div>
