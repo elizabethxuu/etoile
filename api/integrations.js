@@ -136,6 +136,16 @@ async function searchGoogle(tokens, query) {
     return { source:"Google Drive", type:x.mimeType, title:x.name, description:x.description || `Updated ${x.modifiedTime || "recently"}`, content, url:x.webViewLink || `https://drive.google.com/open?id=${x.id}`, id:x.id };
   }));
 }
+async function searchPublicWeb(query) {
+  if (!process.env.TAVILY_API_KEY) return [];
+  const response = await fetch("https://api.tavily.com/search", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({api_key:process.env.TAVILY_API_KEY,query,search_depth:"advanced",max_results:5,include_answer:false,include_raw_content:false}),
+  });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.message || "Public web search failed.");
+  return (data.results || []).map(x => ({source:"Public web",type:"Web result",title:x.title,description:x.content || "",content:(x.content || "").slice(0,5000),url:x.url,score:x.score}));
+}
 async function searchNotion(tokens, query) {
   const r = await fetch("https://api.notion.com/v1/search", {
     method:"POST", headers:{Authorization:`Bearer ${tokens.access_token}`,"Notion-Version":"2022-06-28","Content-Type":"application/json"},
@@ -169,7 +179,7 @@ export default async function handler(req, res) {
         const t = unseal(c[tokenCookie(p)]);
         return [p, { configured:configured(p), connected:!!t?.access_token, label:p === "google" ? "Google Drive" : p === "salesforce" ? "Salesforce" : "Notion", workspace:t?.workspace_name || null }];
       }));
-      return json(res, 200, { providers });
+      return json(res, 200, { providers, publicWebConfigured:!!process.env.TAVILY_API_KEY });
     }
     if (action === "start" && req.method === "GET") {
       if (!valid.includes(provider)) return json(res, 400, { error:"Unknown provider." });
@@ -220,7 +230,7 @@ export default async function handler(req, res) {
       const query = String(req.body?.query || "").trim();
       if (query.length < 2) return json(res, 400, { error:"Enter at least two characters to search connected sources." });
       const results = [], errors = [];
-      for (const p of valid) {
+      if (process.env.TAVILY_API_KEY) { try { results.push(...await searchPublicWeb(query)); } catch (e) { errors.push({provider:"web",message:e.message}); } }\n      for (const p of valid) {
         let tokens = readTokens(req, p);
         if (!tokens?.access_token) continue;
         try {
@@ -230,7 +240,7 @@ export default async function handler(req, res) {
           results.push(...rows);
         } catch (e) { errors.push({ provider:p, message:e.message }); }
       }
-      return json(res, 200, { query, results, errors, searched:valid.filter(p => !!readTokens(req,p)?.access_token) });
+      return json(res, 200, { query, results, errors, searched:[...valid.filter(p => !!readTokens(req,p)?.access_token), ...(process.env.TAVILY_API_KEY ? ["web"] : [])] });
     }
     return json(res, 405, { error:"Unsupported action or method." });
   } catch (error) {
