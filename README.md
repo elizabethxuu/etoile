@@ -1,43 +1,46 @@
-# ✦ Étoile
+# Etoile
 
-**Walk into the demo already knowing what they said.**
+**Your go-to AI for demos.**
 
-Étoile turns what a client's executives have said in public (podcasts, interviews, keynotes, earnings calls) and what they're actually buying (RFPs) into an **Overture**: a scene-by-scene demo talk track with a source for every line.
+Etoile is a browser-based demo intelligence workspace for sales engineers, demo leads, and product teams preparing for high-stakes enterprise conversations.
 
-**Try it:** [etoile-transcribe.vercel.app](https://etoile-transcribe.vercel.app). Press **Read the full sample** to see a finished Overture without an API key.
+It turns two kinds of source material into a more relevant demo strategy:
 
-![Étoile demo: the opening section, the said vs. funded grid, and a sample Overture loading in the studio](demo.gif)
+- **Executive transcripts:** podcasts, interviews, keynotes, and earnings calls.
+- **RFPs and procurement notes:** requirements, evaluation criteria, timelines, and named systems.
 
 ## What it does
 
-1. **Reads the room.** Each executive's priorities, pain points, vocabulary and skepticism, each with the exact quote, source and date.
-2. **Follows the money.** Must-have RFP requirements, evaluation weights, timeline and named systems, by section number.
-3. **Compares what they said with what they fund.** Every theme lands in one square of a 2×2 grid:
+1. **Read the room.** Extract each executive's priorities, pain points, repeated language, and skepticism, with quotes and source details.
+2. **Follow the buying signal.** Identify must-have requirements, evaluation criteria, timelines, budget signals, and named systems from the RFP.
+3. **Compare said with funded.** Separate aligned priorities, unfunded ambitions, and funded requirements that leaders have not discussed publicly.
+4. **Write the Overture.** Create a scene-by-scene demo talk track with hooks, navigation/click guidance, product moments, objections, persona switches, and timing.
 
-   | | Said in public | Not said |
-   |---|---|---|
-   | **In the RFP** | Lead with it | Cover it and move on |
-   | **Not in the RFP** | Plant a seed | Leave it out |
+## Three working modes
 
-4. **Writes the Overture.** Scenes with the hook, the exact clicks, what to spotlight, the line that lands it, the likely pushback and persona switches, timed to the meeting with about 20% left for questions.
+- **Overture:** the complete scene-by-scene talk track.
+- **Brief me:** a concise room brief and source receipts, under 200 words.
+- **What's coming?:** evidence-backed predictions about themes that may become future buying priorities.
 
-Three modes: **Overture** (the full talk track), **Brief me** (who's in the room and the receipts, in under 200 words) and **What's coming?** (what they're likely to buy next).
+The Studio also supports transcript file uploads (.txt, .md, .vtt, .srt), a fictional sample, streaming generation, Markdown copy, and Markdown download.
 
-## Principles
+## Product principles
 
-- **Never invents a quote.** Anything without a source is marked *(no receipt — inferred)*.
-- **Uses the client's vocabulary,** not the vendor's.
-- **Bring your own key.** Requests go straight from your browser to the Anthropic API. There's no server and nothing is stored, except your key on your own device if you choose.
+- **Source-grounded:** never invent a quote; mark unsupported conclusions as inferred.
+- **Audience-first:** use the customer's vocabulary rather than vendor jargon.
+- **Browser-first:** the app has no Etoile backend or database. The user supplies an Anthropic API key; generation requests are sent directly from the browser to Anthropic. If the user opts to remember the key, it is stored in that browser's local storage.
+- **Confidentiality-aware:** users should review Anthropic's data terms and their organization's policies before submitting confidential or regulated material.
 
 ## How it's built
 
-A static site with no build step and no backend:
+A static site with no build step and no Etoile backend:
 
-- `prompt.js` holds Étoile's instructions and the three modes
-- `app.js` streams the response from the Anthropic Messages API in the browser
-- `md.js` is a small Markdown renderer that escapes all model output before formatting
-- `sample.js` is a fully fictional client used for the sample Overture
+- `index.html` and `style.css` provide the product site and Studio.
+- `app.js` streams responses from the Anthropic Messages API in the browser.
+- `prompt.js` contains the system prompt and three output modes.
+- `md.js` renders Markdown while escaping model output.
+- `sample.js` contains a fully fictional sample Overture.
 
-Run it locally with `npx serve .` and open the printed address. Pushes to `main` deploy to Vercel automatically.
+Run locally with `npx serve .` and open the printed address. Pushes to `main` deploy to Vercel automatically.
 
-Built by [Elizabeth Xu](https://www.elizabeth-xu.com) with Claude. MIT licensed.
+Built by [Elizabeth Xu](https://www.elizabeth-xu.com).
