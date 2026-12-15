@@ -447,3 +447,43 @@ footer { max-width:1280px; }
 @media(max-width:900px) { .hero-visual { margin-top:12px; } .glass-float.float-one { right:2%; } .glass-float.float-two { left:2%; } }
 @media(max-width:560px) { .hero-visual { height:390px;transform:none;margin:0 auto -8px; } .glass-console { width:100%;padding:18px 16px 14px;min-height:370px; } .glass-copy h3 { font-size:21px; } .glass-float.float-one { top:24px;right:-4px; } .glass-float.float-two { bottom:17px;left:-5px; } .orbit-a { width:370px;height:230px; } .orbit-b { width:330px;height:290px; } }
 @media(prefers-reduced-motion:reduce) { .glass-float { animation:none; } .hero-visual,.glass-console,.glass-main,.glass-result { transition:none; } }
+
+
+/* Restore the reference typography: refined italic serif wordmark,
+   light Inter display headlines and Inter for supporting copy. */
+:root {
+  --display: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --text: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --wordmark: "Bodoni Moda", "Didot", "Bodoni MT", serif;
+}
+.brand {
+  gap: 0;
+  color: #171927;
+  font: italic 500 29px/1 var(--wordmark);
+  letter-spacing: -.055em;
+}
+.brand-mark { display:none; }
+.brand-footer { font-size:27px; }
+.hero h1 {
+  font: 300 clamp(46px,6.1vw,78px)/1.04 var(--display);
+  letter-spacing: -.055em;
+}
+.hero h1 span {
+  display: block;
+  color: #77747f;
+  white-space: normal;
+}
+.section-intro h2,
+.how h2,
+.studio h2,
+.closing h2 {
+  font-family: var(--display);
+  font-weight: 300;
+  letter-spacing: -.045em;
+}
+.said blockquote { font-family: var(--display); font-weight:300; }
+.glass-copy h3 { font-family:var(--display); font-weight:400; letter-spacing:-.045em; }
+@media(max-width:560px) {
+  .brand { font-size:27px; }
+  .hero h1 { font-size:clamp(43px,11vw,64px); }
+}
