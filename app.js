@@ -184,7 +184,7 @@ if (introForm) {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Connected-source search failed.");
         sourceNotes = (data.results || []).map(item =>
-          `[Source: ${item.source} · ${item.type}] ${item.title}\n${item.description || ""}\nOriginal: ${item.url || ""}`
+          `[Source: ${item.source} · ${item.type}] ${item.title}\n${item.description || ""}\nExcerpt: ${item.content || "No text excerpt available"}\nOriginal: ${item.url || ""}`
         ).join("\n\n");
         if (!sourceNotes) status("No matching records found in your connected sources. You can add transcripts or an RFP manually.", true);
       }
@@ -370,7 +370,7 @@ function addResultCard(container, item) {
   const title = document.createElement("strong");
   title.textContent = item.title || "Untitled source";
   const desc = document.createElement("p");
-  desc.textContent = item.description || "Connected source";
+  desc.textContent = [item.description, item.content].filter(Boolean).join("\\n\\n").slice(0, 1200) || "Connected source";
   card.append(meta, title, desc);
   if (item.url) {
     const link = document.createElement("a");
