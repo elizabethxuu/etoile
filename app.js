@@ -1,3 +1,10 @@
+fetch("/api/generate").then(r => r.json()).then(data => {
+  window.ETOILE_SERVER_KEY_CONFIGURED = !!data.serverConfigured;
+  if (window.ETOILE_SERVER_KEY_CONFIGURED) {
+    const keybox = $("keybox");
+    if (keybox) keybox.open = false;
+  }
+}).catch(() => { window.ETOILE_SERVER_KEY_CONFIGURED = false; });
 import { renderMarkdown } from "./md.js";
 import { SYSTEM_PROMPT, MODES } from "./prompt.js";
 import { SAMPLE_INPUTS, SAMPLE_OUTPUT } from "./sample.js";
@@ -166,16 +173,37 @@ restart();
 const introForm = $("intro-search-form");
 if (introForm) {
   const introQuery = $("intro-query");
-  introForm.addEventListener("submit", (event) => {
+  introForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const query = introQuery.value.trim();
     if (!query) { introQuery.focus(); return; }
     const context = $("context");
-    context.value = [context.value.trim(), query].filter(Boolean).join("\n\n");
+    let sourceNotes = "";
+    try {
+      const statusResponse = await fetch("/api/integrations?action=status");
+      const statusData = await statusResponse.json();
+      const connected = Object.values(statusData.providers || {}).some(p => p.connected) || statusData.publicWebConfigured;
+      if (connected) {
+        status("Searching your connected sources…");
+        const response = await fetch("/api/integrations?action=search", {
+          method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({query})
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Connected-source search failed.");
+        sourceNotes = (data.results || []).map(item =>
+          `[Source: ${item.source} · ${item.type}] ${item.title}\n${item.description || ""}\nExcerpt: ${item.content || "No text excerpt available"}\nOriginal: ${item.url || ""}`
+        ).join("\n\n");
+        if (!sourceNotes) status("No matching records found in your connected sources. You can add transcripts or an RFP manually.", true);
+      }
+    } catch (error) {
+      status(error.message || "Connected-source search was unavailable.", true);
+    }
+    context.value = [context.value.trim(), `Preparation request: ${query}`, sourceNotes ? `Connected source results (verify against originals):\n${sourceNotes}` : ""].filter(Boolean).join("\n\n");
     $("studio").scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block:"start"});
     window.setTimeout(() => {
       context.focus({preventScroll:true});
-      status("Your question is in the meeting brief. Add transcripts or an RFP, then choose what Etoile should prepare.");
+      if (sourceNotes) status("Connected-source results added to your meeting brief. Review the originals, add transcripts or an RFP, then prepare your Overture.");
+      else status("Your question is in the meeting brief. Connect a source or add transcripts and an RFP, then choose what Etoile should prepare.");
     }, reduceMotion ? 0 : 500);
   });
   introForm.querySelectorAll("[data-query]").forEach((button) => {
@@ -217,24 +245,20 @@ function buildPrompt() {
 $("run").addEventListener("click", async () => {
   if (busy) return;
   const key = $("apikey").value.trim();
-  if (!key) { $("keybox").open = true; $("apikey").focus(); return status("Add your Claude API key first, or press Load the sample.", true); }
+  if (!key) { try { const cfg = await fetch("/api/generate").then(r => r.json()); window.ETOILE_SERVER_KEY_CONFIGURED = !!cfg.serverConfigured; } catch {} if (!window.ETOILE_SERVER_KEY_CONFIGURED) { $("keybox").open = true; $("apikey").focus(); return status("Add your Claude API key, or configure a server key for Etoile in Vercel.", true); } }
   if (!$("transcripts").value.trim() && !$("rfp").value.trim()) return status("Paste at least one transcript or the RFP.", true);
-  if ($("remember").checked) store.set(KEY_STORE, key);
+  if ($("remember").checked && key) store.set(KEY_STORE, key);
 
   busy = true; $("run").disabled = true;
   status("Reading the room…");
   render("", true);
 
   try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
+    const res = await fetch("/api/generate", {
       method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": key,
-        "anthropic-version": "2023-06-01",
-        "anthropic-dangerous-direct-browser-access": "true",
-      },
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({
+        apiKey: key || undefined,
         model: $("model").value,
         max_tokens: 8000,
         stream: true,
@@ -292,3 +316,116 @@ $("download").addEventListener("click", () => {
   a.click();
   URL.revokeObjectURL(a.href);
 });
+
+
+// Connected-source integrations: OAuth is completed by the server, never in the browser.
+const providerNames = { salesforce:"Salesforce", google:"Google Drive", notion:"Notion", web:"Public web" };
+function integrationMessage(message, isError = false) {
+  const el = $("integration-message");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.toggle("err", isError);
+}
+async function refreshIntegrationStatus() {
+  try {
+    const response = await fetch("/api/integrations?action=status");
+    const data = await response.json();
+    for (const [provider, item] of Object.entries(data.providers || {})) {
+      const statusEl = $(provider + "-status");
+      if (statusEl) statusEl.textContent = item.connected ? "Connected" : item.configured ? "Not connected" : "Setup required";
+      document.querySelectorAll(`.integration-connect[data-provider="${provider}"]`).forEach(button => {
+        button.disabled = !item.configured;
+        button.textContent = item.connected ? "Reconnect" : item.configured ? "Connect " + providerNames[provider] : "Awaiting setup";
+        button.title = item.configured ? "" : "Add this provider's OAuth credentials in Vercel to enable connection.";
+      });
+      document.querySelectorAll(`.integration-disconnect[data-provider="${provider}"]`).forEach(button => { button.hidden = !item.connected; });
+    }
+    const webStatus = $("web-status");
+    if (webStatus) webStatus.textContent = data.publicWebConfigured ? "Configured" : "Setup required";
+  } catch {
+    integrationMessage("Integration status could not be loaded. Check that the site has deployed its API routes.", true);
+  }
+}
+document.querySelectorAll(".integration-connect").forEach(button => {
+  button.addEventListener("click", () => {
+    const provider = button.dataset.provider;
+    window.location.href = `/api/integrations?action=start&provider=${encodeURIComponent(provider)}`;
+  });
+});
+document.querySelectorAll(".integration-disconnect").forEach(button => {
+  button.addEventListener("click", async () => {
+    const provider = button.dataset.provider;
+    button.disabled = true;
+    try {
+      const response = await fetch(`/api/integrations?action=disconnect&provider=${encodeURIComponent(provider)}`, {method:"POST"});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Could not disconnect.");
+      integrationMessage(providerNames[provider] + " disconnected from this browser.");
+      await refreshIntegrationStatus();
+    } catch (error) { integrationMessage(error.message, true); }
+    finally { button.disabled = false; }
+  });
+});
+function addResultCard(container, item) {
+  const card = document.createElement("article");
+  card.className = "connected-result";
+  const meta = document.createElement("span");
+  meta.className = "connected-result-source";
+  meta.textContent = item.source + (item.type ? " · " + item.type : "");
+  const title = document.createElement("strong");
+  title.textContent = item.title || "Untitled source";
+  const desc = document.createElement("p");
+  desc.textContent = [item.description, item.content].filter(Boolean).join("\\n\\n").slice(0, 1200) || "Connected source";
+  card.append(meta, title, desc);
+  if (item.url) {
+    const link = document.createElement("a");
+    link.href = item.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+    link.textContent = "Open original ↗";
+    card.append(link);
+  }
+  container.append(card);
+}
+async function runConnectedSearch(inputId, resultsId) {
+  const input = $(inputId), output = $(resultsId), button = $("connected-search");
+  const query = input?.value.trim();
+  if (!query) { input?.focus(); return; }
+  output.replaceChildren();
+  const loading = document.createElement("p"); loading.className = "search-footnote"; loading.textContent = "Searching authorized sources…"; output.append(loading);
+  if (button) button.disabled = true;
+  try {
+    const response = await fetch("/api/integrations?action=search", {
+      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({query})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Search failed.");
+    output.replaceChildren();
+    (data.results || []).forEach(item => addResultCard(output, item));
+    if (!data.results?.length) {
+      const empty = document.createElement("p"); empty.className = "search-footnote";
+      empty.textContent = data.searched?.length ? "No matching results in the connected sources." : "Connect Salesforce, Google Drive or Notion to search your workspace.";
+      output.append(empty);
+    }
+    if (data.errors?.length) {
+      const warning = document.createElement("p"); warning.className = "search-footnote";
+      warning.textContent = data.errors.map(e => (providerNames[e.provider] || e.provider) + ": " + e.message).join(" · ");
+      output.append(warning);
+    }
+  } catch (error) {
+    output.replaceChildren();
+    const message = document.createElement("p"); message.className = "search-footnote err"; message.textContent = error.message;
+    output.append(message);
+  } finally { if (button) button.disabled = false; }
+}
+$("connected-search")?.addEventListener("click", () => runConnectedSearch("connected-query", "connected-results"));
+$("connected-query")?.addEventListener("keydown", e => { if (e.key === "Enter") runConnectedSearch("connected-query", "connected-results"); });
+refreshIntegrationStatus();
+const params = new URLSearchParams(location.search);
+if (params.has("connected")) {
+  integrationMessage(providerNames[params.get("connected")] + " connected successfully.");
+  history.replaceState({}, "", location.pathname + location.hash);
+  refreshIntegrationStatus();
+}
+if (params.has("integration_error")) {
+  integrationMessage("Connection issue: " + params.get("integration_error"), true);
+  history.replaceState({}, "", location.pathname + location.hash);
+}

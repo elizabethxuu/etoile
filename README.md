@@ -28,15 +28,17 @@ The Studio also supports transcript file uploads (.txt, .md, .vtt, .srt), a fict
 
 - **Source-grounded:** never invent a quote; mark unsupported conclusions as inferred.
 - **Audience-first:** use the customer's vocabulary rather than vendor jargon.
-- **Browser-first:** the app has no Etoile backend or database. The user supplies an Anthropic API key; generation requests are sent directly from the browser to Anthropic. If the user opts to remember the key, it is stored in that browser's local storage.
-- **Confidentiality-aware:** users should review Anthropic's data terms and their organization's policies before submitting confidential or regulated material.
+- **Server-assisted:** Vercel API routes handle Anthropic requests and OAuth integrations. A user-provided Anthropic key is forwarded for the request and is not stored by the server; users may optionally remember it in local browser storage. An owner-managed `ANTHROPIC_API_KEY` can be configured in Vercel instead.
+- **Confidentiality-aware:** integration access is read-only in the current implementation. OAuth tokens are encrypted into secure, HttpOnly, browser-scoped cookies. This is an MVP connection model, not multi-user enterprise identity or centralized token management. Users should review provider terms and organizational policies before connecting confidential or regulated material.
 
 ## How it's built
 
-A static site with no build step and no Etoile backend:
+A static site with lightweight Vercel serverless API routes:
 
 - `index.html` and `style.css` provide the product site and Studio.
-- `app.js` streams responses from the Anthropic Messages API in the browser.
+- `app.js` streams responses from Étoile's same-origin generation API and manages connected-source search.
+- `api/generate.js` forwards generation requests to Anthropic without storing API keys.
+- `api/integrations.js` provides OAuth connection, encrypted browser-session token handling, and read-only search for Salesforce, Google Drive and Notion.
 - `prompt.js` contains the system prompt and three output modes.
 - `md.js` renders Markdown while escaping model output.
 - `sample.js` contains a fully fictional sample Overture.
@@ -44,3 +46,12 @@ A static site with no build step and no Etoile backend:
 Run locally with `npx serve .` and open the printed address. Pushes to `main` deploy to Vercel automatically.
 
 Built by [Elizabeth Xu](https://www.elizabeth-xu.com).
+
+
+## Connected sources (MVP)
+
+Étoile can connect to Salesforce, Google Drive and Notion through OAuth. It searches Salesforce Accounts and Opportunities, Google Drive metadata plus Google Docs/plain-text excerpts, Notion pages shared with the integration, and optional public-web results via Tavily. Search results can be added to the Studio meeting context with links back to the originals.
+
+The current integration implementation is read-only. It does not create or update CRM records, Notion pages, or Drive files. Public-web research is optional and requires a configured Tavily API key. See [VERCEL_SETUP.md](./VERCEL_SETUP.md) for the required OAuth credentials and redirect URI.
+
+**Important:** the current encrypted-cookie token store is intended for an early pilot on one browser. Before a multi-user or enterprise launch, replace it with authenticated user accounts and a managed encrypted server-side token store, add audit logs and per-user access controls, and complete provider security review.
