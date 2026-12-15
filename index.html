@@ -228,7 +228,7 @@
 
   <section class="trust" id="privacy">
     <div><h4>Never invents a quote</h4><p>Every hook traces to a quote or an RFP section, and anything without a source is marked inferred.</p></div>
-    <div><h4>Your key is not stored</h4><p>There's no server and no database. Requests go from your browser straight to Anthropic.</p></div>
+    <div><h4>Your key is not stored</h4><p>Etoile forwards your key to Anthropic for the request and does not store it. An owner-managed server key can also be configured in Vercel.</p></div>
     <div><h4>Browser-first by design</h4><p>Generation requests pass through Étoile's server API and are forwarded to Anthropic. Review Anthropic's data terms and your organization's policies before sharing confidential material.</p></div>
     <div><h4>Ready to use</h4><p>Copy your Overture as Markdown or download it, then drop it into your notes or deck.</p></div>
   </section>
@@ -244,10 +244,11 @@
       <div class="faq-list">
         <details><summary>What does Étoile create?</summary><p>Étoile turns executive interviews and remarks, customer context, and RFP or procurement notes into a structured demo Overture: a scene-by-scene narrative with talk tracks, evidence, and source references.</p></details>
         <details><summary>What should I bring to Studio?</summary><p>Bring executive transcripts or notes, the RFP or procurement requirements, your demo flow, and meeting context. Speaker names, titles, dates, and source references help make the resulting Overture easier to verify.</p></details>
-        <details><summary>Does the introductory search box search the web?</summary><p>The introductory search can search connected Salesforce, Google Drive and Notion sources after you authorize them. It does not search the public web. Without a connection, it carries your question into Studio.</p></details>
+        <details><summary>Does the introductory search box search the web?</summary><p>The introductory search can search connected Salesforce, Google Drive and Notion sources, plus public web results when the owner configures a search provider. Without a configured source, it carries your question into Studio.</p></details>
+        <details><summary>Which tools can I connect?</summary><p>Étoile can connect read-only to Salesforce Accounts and Opportunities, Google Drive and Google Docs, and Notion pages shared with the integration. Public web search can be enabled separately by configuring a search API key. These integrations retrieve source material; they do not write back to connected systems.</p></details>
         <details><summary>How does Étoile handle evidence?</summary><p>Étoile is designed to connect insights to the source material you provide. Review each quote, citation, and inferred theme against the original material before using an Overture with a customer.</p></details>
-        <details><summary>Where is my information processed?</summary><p>Connected-source searches run through Etoile API routes and authorized provider APIs. Overture generation currently sends your prompt and source material to Anthropic using the API key you enter in Studio. Review provider data terms and your organization's policies before submitting confidential material.</p></details>
-        <details><summary>Do I need an account?</summary><p>The fictional sample works without an account. Connecting Salesforce, Google Drive or Notion requires the provider connection to be configured and authorized. Generating an Overture still requires your Claude API key in Studio.</p></details>
+        <details><summary>Where is my information processed?</summary><p>Connected-source searches run through Etoile API routes and authorized provider APIs. OAuth tokens are encrypted in secure, HttpOnly cookies in your browser session. Overture generation is forwarded to Anthropic using either the owner-managed server key or the API key you enter in Studio. Review all provider terms before submitting confidential material.</p></details>
+        <details><summary>Do I need an account?</summary><p>The fictional sample works without an account. Connecting Salesforce, Google Drive or Notion requires the provider connection to be configured and authorized. Generating an Overture requires either an owner-configured server key or your Claude API key in Studio.</p></details>
         <details><summary>Can I share the finished Overture?</summary><p>Yes. Copy the output as Markdown or download it, then share it through your team's usual document or collaboration workflow.</p></details>
       </div>
     </div>
@@ -256,7 +257,7 @@
 <footer>
     <div class="foot-top">
       <p class="foot-line"><span>Demo talk tracks</span> <span class="soft">from what executives actually said.</span></p>
-      <span class="brand brand-footer"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2.5 24.7 15.3 37.5 20 24.7 24.7 20 37.5 15.3 24.7 2.5 20 15.3 15.3Z" fill="currentColor"/><circle cx="20" cy="20" r="3.2" fill="#fffaf6"/></svg><span>etoile</span></span>
+      <span class="brand brand-footer"><span>etoile</span></span>
     </div>
     <div class="foot-bottom">
       <span>Built for the moments that matter.</span><span>© Etoile</span>
