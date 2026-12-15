@@ -18,6 +18,7 @@ In Vercel → Project → Settings → Environment Variables, add:
 | `NOTION_CLIENT_ID` | Notion |
 | `NOTION_CLIENT_SECRET` | Notion |
 | `ANTHROPIC_API_KEY` | Optional owner-managed generation key; otherwise users enter their own key in Studio |
+| `TAVILY_API_KEY` | Optional public web research in the intro search and connected-source search |
 
 Generate a strong session secret locally; do not send it in chat or commit it:
 
@@ -91,3 +92,15 @@ After saving environment variables, trigger a new Vercel deployment. Then:
 - Public-web research is not implemented by these integrations.
 - Anthropic generation requests pass through `/api/generate`. A user-provided API key is forwarded for the request and not stored by the server. If `ANTHROPIC_API_KEY` is configured, it takes precedence.
 - Do not use production confidential, regulated, or customer-sensitive data until your security and legal review is complete.
+
+
+## 7. Public web research (optional)
+
+Étoile can use Tavily for public-web discovery of executive interviews, earnings calls, announcements and market context.
+
+1. Create a Tavily API key in your Tavily account.
+2. Add it to Vercel as `TAVILY_API_KEY`.
+3. Redeploy Étoile.
+4. Confirm the Public web card shows **Configured** in the Integrations section.
+
+Public-web results are search excerpts with links to their original pages. They are not a substitute for a full transcript or source verification. Étoile labels them as Public web results so they can be distinguished from Salesforce, Drive and Notion material.
