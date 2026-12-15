@@ -117,6 +117,50 @@ stage.addEventListener("mouseleave", () => (paused = false));
 dots[0].setAttribute("aria-selected", "true");
 restart();
 
+// Interactive glass preview on the first screen. All content is illustrative.
+const glassSteps = [
+  {label:"EXECUTIVE SIGNAL",title:"One connected view.",description:"A priority surfaced from the leadership conversation.",source:"Source · CIO interview · 04:12",result:"Open with the unified workspace. Show how one question gets one clear answer.",icon:"✧"},
+  {label:"BUYING PRIORITY",title:"Reduce the clicks.",description:"A procurement requirement gives the signal a concrete evaluation lens.",source:"Source · RFP section 2.1",result:"Demonstrate the unified console against the stated requirement. Keep the proof specific.",icon:"◎"},
+  {label:"DEMO MOMENT",title:"Make the story land.",description:"Turn the evidence into a customer-specific opening scene.",source:"Source · Overture · Scene 01",result:"“You asked for one connected view. Let me show you what that feels like.”",icon:"✳"},
+];
+const glass = $("hero-glass");
+if (glass) {
+  const consoleEl = glass.querySelector(".glass-console");
+  const tabs = [...glass.querySelectorAll(".glass-tab")];
+  let activeGlass = 0;
+  function setGlassStep(index) {
+    activeGlass = index;
+    const step = glassSteps[index];
+    consoleEl.classList.add("is-changing");
+    tabs.forEach((tab, i) => {
+      tab.classList.toggle("active", i === index);
+      tab.setAttribute("aria-selected", String(i === index));
+    });
+    window.setTimeout(() => {
+      $("glass-step").textContent = `0${index + 1} / 03`;
+      $("glass-label").textContent = step.label;
+      $("glass-title").textContent = step.title;
+      $("glass-description").textContent = step.description;
+      $("glass-source").textContent = step.source;
+      $("glass-result").textContent = step.result;
+      $("glass-icon").textContent = step.icon;
+      consoleEl.classList.remove("is-changing");
+    }, reduceMotion ? 0 : 160);
+  }
+  tabs.forEach((tab) => tab.addEventListener("click", () => setGlassStep(Number(tab.dataset.glass))));
+  // Gentle pointer parallax, disabled for touch and reduced-motion preferences.
+  if (!reduceMotion && window.matchMedia("(pointer:fine)").matches) {
+    glass.addEventListener("pointermove", (event) => {
+      const rect = glass.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      glass.style.transform = `rotateY(${x * 3}deg) rotateX(${-y * 2}deg)`;
+    });
+    glass.addEventListener("pointerleave", () => { glass.style.transform = ""; });
+  }
+}
+restart();
+
 function loadSample() {
   for (const f of FIELDS) $(f).value = SAMPLE_INPUTS[f] || "";
   render(SAMPLE_OUTPUT);

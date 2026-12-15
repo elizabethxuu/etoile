@@ -397,3 +397,53 @@ footer { max-width:1280px; }
  .brand { font-size:23px; }
  .brand-mark { width:29px; height:29px; }
 }
+
+
+/* Interactive Apple-glass hero */
+.hero { background:linear-gradient(112deg,#fffaf6 0%,#fffaf6 48%,#fff0e8 69%,#f7b49e 87%,#ed7773 100%); }
+.hero::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.34; background:radial-gradient(ellipse at 78% 32%,rgba(255,255,255,.8),transparent 42%),radial-gradient(ellipse at 90% 85%,rgba(199,50,79,.22),transparent 44%); }
+.hero-inner { position:relative; z-index:1; }
+.hero-visual { perspective:1100px; transform-style:preserve-3d; transition:transform .25s ease-out; }
+.glass-halo { position:absolute; width:470px; height:470px; border-radius:50%; background:radial-gradient(circle,rgba(255,255,255,.72),rgba(255,215,197,.3) 42%,transparent 72%); filter:blur(8px); }
+.glass-orbit { position:absolute; border:1px solid rgba(255,255,255,.7); border-radius:50%; pointer-events:none; }
+.orbit-a { width:510px;height:290px;transform:rotate(-26deg); }
+.orbit-b { width:430px;height:350px;transform:rotate(38deg);border-color:rgba(211,86,89,.2); }
+.glass-console { position:relative; z-index:2; width:min(100%,430px); min-height:395px; padding:22px 24px 17px; border:1px solid rgba(255,255,255,.82); border-radius:24px; background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,248,245,.52)); box-shadow:0 30px 90px rgba(135,66,58,.16),inset 0 1px 0 rgba(255,255,255,.95); backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%); transform:rotateY(-5deg) rotateX(2deg); transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s; }
+.hero-visual:hover .glass-console { transform:rotateY(0) rotateX(0) translateY(-4px);box-shadow:0 38px 100px rgba(135,66,58,.2),inset 0 1px 0 rgba(255,255,255,.95); }
+.console-top,.console-heading,.glass-source,.glass-controls { display:flex;align-items:center;justify-content:space-between; }
+.console-brand { display:flex;align-items:center;gap:8px;color:#42312f;font-size:12px;font-weight:700;letter-spacing:-.02em; }
+.mini-star { display:grid;place-items:center;width:22px;height:22px;border-radius:8px;background:linear-gradient(145deg,#f7b39b,#df5961);color:white;font-size:13px; }
+.live-indicator { display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid rgba(195,92,82,.13);border-radius:99px;background:rgba(255,255,255,.48);color:#98716b;font-size:8px;font-weight:700;letter-spacing:.12em; }
+.live-indicator i { width:6px;height:6px;border-radius:50%;background:#d86c64;box-shadow:0 0 0 3px rgba(216,108,100,.12); }
+.console-heading { margin-top:27px;color:#9b7b73;font-size:9px;font-weight:700;letter-spacing:.16em; }
+.console-heading b { color:#bd7770;font-size:10px; }
+.glass-main { display:flex;gap:15px;align-items:flex-start;margin-top:18px;min-height:103px; }
+.glass-signal-icon { display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(247,214,203,.68));border:1px solid rgba(255,255,255,.95);color:#d65d5b;font-size:24px;box-shadow:0 6px 18px rgba(167,89,77,.1); }
+.glass-copy small,.glass-result-label { color:#c16b62;font-size:9px;font-weight:700;letter-spacing:.15em; }
+.glass-copy h3 { margin:7px 0 5px;color:#28201f;font:600 23px/1.15 var(--display);letter-spacing:-.055em; }
+.glass-copy p { margin:0;color:#85736e;font-size:11px;line-height:1.5; }
+.glass-source { justify-content:flex-start;gap:7px;margin-top:5px;padding:10px 11px;border-radius:9px;background:rgba(255,255,255,.48);color:#8d7771;font-size:9px; }
+.source-dot { width:6px;height:6px;border-radius:50%;background:#d96c61; }
+.source-check { margin-left:auto;color:#b45c56;font-weight:700; }
+.glass-divider { height:1px;margin:15px 0;background:linear-gradient(90deg,rgba(199,123,107,.25),rgba(255,255,255,.7)); }
+.glass-result-label { font-size:8px; }
+.glass-result { min-height:38px;margin:6px 0 14px;color:#4e403d;font-size:12px;line-height:1.55; }
+.glass-controls { gap:5px;padding:4px;border:1px solid rgba(255,255,255,.72);border-radius:12px;background:rgba(239,222,215,.42); }
+.glass-tab { flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 5px;border:1px solid transparent;border-radius:8px;background:transparent;color:#917c76;font:600 10px var(--text);cursor:pointer;transition:all .2s ease; }
+.glass-tab span { opacity:.65;font-size:9px; }
+.glass-tab:hover { color:#a84b4e;background:rgba(255,255,255,.42); }
+.glass-tab.active { color:#a94349;background:rgba(255,255,255,.88);border-color:rgba(255,255,255,.92);box-shadow:0 3px 12px rgba(113,67,59,.09); }
+.glass-float { position:absolute;z-index:3;display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid rgba(255,255,255,.86);border-radius:13px;background:rgba(255,255,255,.72);box-shadow:0 12px 32px rgba(120,63,57,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:glass-drift 6s ease-in-out infinite; }
+.glass-float span:nth-child(2) { display:grid;gap:2px; }
+.glass-float small { color:#b16d65;font-size:7px;font-weight:700;letter-spacing:.13em; }
+.glass-float b { color:#493a37;font-size:10px; }
+.glass-float i { color:#c45a58;font-size:9px;font-style:normal; }
+.float-icon { display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#fff0e9;color:#d45c58;font-size:14px; }
+.float-one { top:65px;right:-24px;animation-delay:-1s; }
+.float-two { bottom:55px;left:-30px;animation-delay:-3s; }
+@keyframes glass-drift { 0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)} }
+.glass-console.is-changing .glass-main,.glass-console.is-changing .glass-result { opacity:.25;transform:translateY(5px); }
+.glass-main,.glass-result { transition:opacity .18s ease,transform .18s ease; }
+@media(max-width:900px) { .hero-visual { margin-top:12px; } .glass-float.float-one { right:2%; } .glass-float.float-two { left:2%; } }
+@media(max-width:560px) { .hero-visual { height:390px;transform:none;margin:0 auto -8px; } .glass-console { width:100%;padding:18px 16px 14px;min-height:370px; } .glass-copy h3 { font-size:21px; } .glass-float.float-one { top:24px;right:-4px; } .glass-float.float-two { bottom:17px;left:-5px; } .orbit-a { width:370px;height:230px; } .orbit-b { width:330px;height:290px; } }
+@media(prefers-reduced-motion:reduce) { .glass-float { animation:none; } .hero-visual,.glass-console,.glass-main,.glass-result { transition:none; } }
