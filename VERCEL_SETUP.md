@@ -9,7 +9,7 @@ In Vercel → Project → Settings → Environment Variables, add:
 | Variable | Required for |
 |---|---|
 | `ETOILE_SESSION_SECRET` | All OAuth providers |
-| `APP_URL` | Stable OAuth redirect URL |
+| `APP_URL` | Optional; set it if Étoile moves to a custom domain. Without it, the callback uses the domain the visitor is on. |
 | `SALESFORCE_CLIENT_ID` | Salesforce |
 | `SALESFORCE_CLIENT_SECRET` | Salesforce |
 | `SALESFORCE_LOGIN_URL` | Optional; defaults to `https://login.salesforce.com` (use `https://test.salesforce.com` for a sandbox) |
@@ -46,7 +46,7 @@ If Étoile moves to a custom domain, update `APP_URL` and register that domain's
 
 1. In Salesforce Setup, create a Connected App or External Client App.
 2. Enable OAuth and add the callback URL above.
-3. Enable the API and refresh-token/offline-access scopes.
+3. Add the OAuth scopes **Manage user data via APIs (api)** and **Perform requests at any time (refresh_token, offline_access)**.
 4. Enable PKCE if the app configuration offers it.
 5. Restrict the connected app's permitted users and profile/permission-set access. Grant only the minimum read access needed for Account records.
 6. Copy the consumer key and consumer secret into `SALESFORCE_CLIENT_ID` and `SALESFORCE_CLIENT_SECRET`.
@@ -62,7 +62,7 @@ The current search reads Account records. It does not create, edit, or delete Sa
 5. Add the callback URL above under Authorized redirect URIs.
 6. Add the client ID and secret to `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
 
-Étoile requests read-only Drive access. It can retrieve Google Docs text and plain-text files; other file types may appear as searchable results without extracted contents. Google may require OAuth verification before broad external use.
+Étoile requests only `drive.readonly`. It can retrieve Google Docs text and plain-text files; other file types may appear as searchable results without extracted contents. Google may require OAuth verification before broad external use.
 
 ## 5. Notion
 

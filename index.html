@@ -230,10 +230,30 @@
       <h2 id="int-title" data-reveal>Bring your own context. <span class="accent">Read only, always.</span></h2>
       <p class="section-lede">Connect the places your team already keeps its notes. Étoile searches what you authorize and labels every result by source.</p>
       <div class="integration-grid" data-stagger>
-        <article class="integration-card"><div class="integration-brand"><span class="integration-monogram">S</span><span class="integration-name">Salesforce</span><span class="integration-status" id="salesforce-status">Checking…</span></div><p>Account context and customer records from your org.</p><div class="integration-actions"><button class="btn dark small integration-connect" data-provider="salesforce">Connect Salesforce</button><button class="btn light small integration-disconnect" data-provider="salesforce" hidden>Disconnect</button></div></article>
-        <article class="integration-card"><div class="integration-brand"><span class="integration-monogram">G</span><span class="integration-name">Google Drive</span><span class="integration-status" id="google-status">Checking…</span></div><p>Approved Drive files and Docs: RFPs, notes and transcripts.</p><div class="integration-actions"><button class="btn dark small integration-connect" data-provider="google">Connect Google Drive</button><button class="btn light small integration-disconnect" data-provider="google" hidden>Disconnect</button></div></article>
-        <article class="integration-card"><div class="integration-brand"><span class="integration-monogram">N</span><span class="integration-name">Notion</span><span class="integration-status" id="notion-status">Checking…</span></div><p>Playbooks, account plans and team research.</p><div class="integration-actions"><button class="btn dark small integration-connect" data-provider="notion">Connect Notion</button><button class="btn light small integration-disconnect" data-provider="notion" hidden>Disconnect</button></div></article>
-        <article class="integration-card"><div class="integration-brand"><span class="integration-monogram">W</span><span class="integration-name">Public web</span><span class="integration-status" id="web-status">Checking…</span></div><p>Public interviews, earnings calls and announcements.</p><p class="fine">Configured by the Étoile owner with a search key.</p></article>
+        <article class="integration-card">
+          <div class="int-top"><span class="int-icon int-icon-sf" aria-hidden="true">S</span><span class="integration-status" id="salesforce-status">Checking…</span></div>
+          <h3 class="integration-name">Salesforce</h3>
+          <p>Account context and customer records from your org.</p>
+          <div class="integration-actions"><button class="btn dark small integration-connect" data-provider="salesforce">Connect Salesforce</button><button class="btn light small integration-disconnect" data-provider="salesforce" hidden>Disconnect</button></div>
+        </article>
+        <article class="integration-card">
+          <div class="int-top"><span class="int-icon"><img src="img/brands/google-drive.svg" alt="" width="22" height="22" /></span><span class="integration-status" id="google-status">Checking…</span></div>
+          <h3 class="integration-name">Google Drive</h3>
+          <p>Approved Drive files and Docs: RFPs, notes and transcripts.</p>
+          <div class="integration-actions"><button class="btn dark small integration-connect" data-provider="google">Connect Google Drive</button><button class="btn light small integration-disconnect" data-provider="google" hidden>Disconnect</button></div>
+        </article>
+        <article class="integration-card">
+          <div class="int-top"><span class="int-icon"><img src="img/brands/notion.svg" alt="" width="22" height="22" /></span><span class="integration-status" id="notion-status">Checking…</span></div>
+          <h3 class="integration-name">Notion</h3>
+          <p>Playbooks, account plans and team research.</p>
+          <div class="integration-actions"><button class="btn dark small integration-connect" data-provider="notion">Connect Notion</button><button class="btn light small integration-disconnect" data-provider="notion" hidden>Disconnect</button></div>
+        </article>
+        <article class="integration-card">
+          <div class="int-top"><span class="int-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8252A" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/></svg></span><span class="integration-status" id="web-status">Checking…</span></div>
+          <h3 class="integration-name">Public web</h3>
+          <p>Public interviews, earnings calls and announcements.</p>
+          <p class="integration-actions fine">Turned on by the Étoile owner with a search key.</p>
+        </article>
       </div>
       <div class="ask ask-sources">
         <div class="ask-row">
