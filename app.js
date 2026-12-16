@@ -316,7 +316,7 @@ function rehearseNow(e) {
   e?.preventDefault();
   if (busy) return status("Wait for the Overture to finish writing, then rehearse it.");
   if (!parseScenes(markdown).length) loadSample();
-  openRehearsal(parseScenes(markdown), $("client").value.trim() || "Your Overture");
+  openRehearsal(parseScenes(markdown), $("client").value.trim() || "Your Overture", markdown);
 }
 $("nav-rehearse")?.addEventListener("click", rehearseNow);
 
@@ -343,7 +343,7 @@ $("try-rehearse")?.addEventListener("click", rehearseNow);
 $("rehearse")?.addEventListener("click", () => {
   const scenes = parseScenes(markdown);
   if (!scenes.length) return status("This output has no scenes to rehearse. Write an Overture first.", true);
-  openRehearsal(scenes, $("client").value.trim() || "Your Overture");
+  openRehearsal(scenes, $("client").value.trim() || "Your Overture", markdown);
 });
 
 $("download").addEventListener("click", () => {
