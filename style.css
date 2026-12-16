@@ -204,6 +204,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tile h3 { margin: 44px 0 10px; font-size: 34px; letter-spacing: -0.025em; }
 .tile p:last-child { font-size: 15px; color: var(--text); }
 
+.rehearse-cta { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 30px; border-radius: var(--radius); background: var(--cocoa); color: var(--bg); background-image: radial-gradient(60% 120% at 100% 0%, rgba(228,43,46,.45), transparent 70%); }
+.rehearse-cta .mono.red { color: #ff8a86; }
+.rehearse-line { margin-top: 8px; max-width: 640px; font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+.rehearse-cta .btn.dark { background: var(--bg); color: var(--ink); }
+.rehearse-cta .btn.dark:hover { background: #ffe6e2; }
+
 /* Integrations */
 .integrations { background: var(--blush-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 112px 0; }
 .integrations h2 { font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; }
