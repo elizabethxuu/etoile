@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Etoile - your go-to AI for demos</title>
-  <meta name="description" content="Etoile turns executive insights, customer transcripts and RFPs into compelling, source-backed demo narratives. Your go-to AI for demos." />
-  <meta name="theme-color" content="#fffaf6" />
+  <title>Étoile · Demo talk tracks, sourced</title>
+  <meta name="description" content="Étoile listens to what leaders say in public, reads what the RFP is willing to fund, and composes your demo scene by scene. Every line arrives with its receipt." />
+  <meta name="theme-color" content="#fffefb" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://etoile-transcribe.vercel.app/" />
-  <meta property="og:title" content="Etoile - your go-to AI for demos" />
-  <meta property="og:description" content="Turn customer insights and RFPs into compelling, source-backed demos with Etoile, your go-to AI for demos." />
+  <meta property="og:title" content="Étoile · Demo talk tracks, sourced" />
+  <meta property="og:description" content="Walk into the demo already knowing what they said. Source-backed demo talk tracks from executive transcripts and RFPs." />
   <meta property="og:image" content="https://etoile-transcribe.vercel.app/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://etoile-transcribe.vercel.app/og.png" />
@@ -17,194 +17,182 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400;1,6..96,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <nav class="nav">
-    <a class="brand" href="#top" aria-label="etoile home"><span>etoile</span></a>
-    <div class="links" aria-label="Main navigation">
-      <a href="#platform">Platform</a>
-      <a href="#how">How it works</a>
-      <a href="#studio">Studio</a>
-      <a href="#integrations">Integrations</a>
-      <a href="#faq">FAQ</a>
-      <a href="#privacy">Privacy</a>
-      <a class="pill dark" href="#studio">Write an Overture <span aria-hidden="true">↗</span></a>
+  <a class="skip" href="#studio">Skip to the Studio</a>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Étoile home">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13 8 16 11 23 12C16 13 13 16 12 23C11 16 8 13 1 12C8 11 11 8 12 1Z"/></svg>Étoile
+      </a>
+      <div class="links">
+        <a href="#how">How it works</a>
+        <a href="#studio">Studio</a>
+        <a href="#integrations">Sources</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn dark" href="#studio">Write an Overture</a>
+      </div>
     </div>
   </nav>
 
   <header class="hero" id="top">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="intro-inner">
-      <div class="intro-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span> THE INTELLIGENCE LAYER FOR HIGH-STAKES DEMOS</p>
-        <h1>Walk into the demo<br/><span>already knowing what matters.</span></h1>
-        <p class="lede">Etoile connects what executives say, what buyers ask for, and what your product can prove — then shapes it into a story worth showing.</p>
-      </div>
+    <div class="glow glow-hero" aria-hidden="true"></div>
+    <div class="dots" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <a class="eyebrow-pill" href="#platform">Born from thirty executive demos<i aria-hidden="true"></i><span>Read a sample ›</span></a>
+      <h1>Walk into the demo<br /><span class="accent">already knowing what they said.</span></h1>
+      <p class="lede">Étoile listens to what leaders say in public, reads what the RFP is truly willing to fund, and composes your demo scene by scene. Every line arrives with its receipt.</p>
 
-      <form class="glass-search" id="intro-search-form">
-        <div class="search-topline"><span class="search-spark">✳</span><span>ASK ÉTOILE</span><span class="search-private"><i></i> PRIVATE BY DESIGN</span></div>
-        <label class="search-label" for="intro-query">What are you preparing for?</label>
-        <div class="search-field-wrap">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="intro-query" type="text" autocomplete="off" placeholder="Help me prepare for a finalist demo with Acme…" />
-          <button class="search-submit" type="submit" aria-label="Prepare your demo brief"> <span>Prepare</span><b>↗</b></button>
+      <form class="ask" id="intro-search-form" role="search" aria-label="Ask Étoile">
+        <div class="ask-row">
+          <label class="ask-label" for="intro-query">Ask Étoile</label>
+          <input id="intro-query" type="text" autocomplete="off" placeholder="I’m preparing a demo for a healthcare CIO…" />
+          <button class="btn dark" type="submit">Prepare</button>
         </div>
-        <div class="search-suggestions">
-          <span>TRY</span>
-          <button type="button" data-query="Find the buying signals in this opportunity and help me shape the opening.">Find buying signals</button>
-          <button type="button" data-query="Help me prepare an executive briefing before the customer meeting.">Brief me before a meeting</button>
-          <button type="button" data-query="Turn the RFP and executive interviews into a scene-by-scene demo.">Build an Overture</button>
-        </div>
-        <p class="search-footnote">Start with a question. Add transcripts and an RFP in Studio to generate source-backed intelligence.</p>
       </form>
-
-      <div class="agent-preview" aria-label="Illustrative Etoile workflow">
-        <div class="agent-preview-head"><span>HOW ÉTOILE THINKS</span><span class="preview-tag">ILLUSTRATIVE WORKFLOW</span></div>
-        <div class="agent-flow">
-          <div class="agent-node">
-            <span class="agent-node-icon">⌕</span>
-            <span><small>01 · UNDERSTAND</small><b>Read the room</b><em>Transcripts &amp; context</em></span>
-            <i class="node-check">✓</i>
-          </div>
-          <span class="agent-connector"></span>
-          <div class="agent-node">
-            <span class="agent-node-icon">✳</span>
-            <span><small>02 · CONNECT</small><b>Find the signal</b><em>Quotes, requirements &amp; evidence</em></span>
-            <i class="node-check">✓</i>
-          </div>
-          <span class="agent-connector"></span>
-          <div class="agent-node agent-node-final">
-            <span class="agent-node-icon">↗</span>
-            <span><small>03 · CREATE</small><b>Compose the Overture</b><em>A demo story your team can rehearse</em></span>
-            <i class="node-arrow">↗</i>
-          </div>
-        </div>
-        <div class="agent-proof"><span>✧</span> Every insight stays connected to its source.</div>
+      <div class="chips-row">
+        <button type="button" class="chip" data-query="Find the buying signals in this opportunity and help me shape the opening.">Find buying signals</button>
+        <button type="button" class="chip" data-query="Help me prepare an executive briefing before the customer meeting.">Brief me before a meeting</button>
+        <button type="button" class="chip" data-query="Turn the RFP and executive interviews into a scene-by-scene demo.">Build an Overture</button>
       </div>
+      <p class="fine">Your question carries into the Studio, or into your connected sources when they’re set up.</p>
     </div>
-    <div class="hero-bottomline"><span>INTELLIGENCE FOR HIGH-STAKES DEMOS</span><span>RESEARCH · STRATEGY · STORYTELLING</span></div>
+
+    <section class="wrap showcase" id="platform" aria-label="Example from the sample Overture">
+      <div class="window" id="stage" aria-live="polite">
+        <div class="window-bar">
+          <span class="window-title"><b class="dot" aria-hidden="true"></b>Overture · Meridian Health, finalist demo</span>
+          <span class="mono">3 executives · 6 receipts · ready to rehearse</span>
+        </div>
+        <div class="window-body">
+          <figure class="said">
+            <figcaption class="mono">They said</figcaption>
+            <blockquote id="said-quote">“I want AI that gives a care coordinator back an hour a day.”</blockquote>
+            <cite id="said-source">Dana Okafor, CIO, on The Operating Room podcast, October 2026</cite>
+          </figure>
+          <figure class="say">
+            <figcaption class="mono red">You say</figcaption>
+            <p id="say-line">“Dana, you asked for an hour back. Here’s where your coordinators find it.”</p>
+            <cite id="say-scene">Opening scene, on the care coordinator workspace</cite>
+          </figure>
+        </div>
+      </div>
+      <div class="under">
+        <p class="fine">A fictional client, from the sample Overture.</p>
+        <div class="bars" id="dots" role="tablist" aria-label="Examples"></div>
+      </div>
+    </section>
   </header>
 
-  <section class="showcase" id="platform" aria-label="Example"><div class="section-intro"><p class="eyebrow">THE PLATFORM</p><h2>From scattered signals<br/><span>to one clear story.</span></h2><p>Know what matters before you share your screen. Etoile connects what leaders say, what procurement asks for, and what your product can prove.</p></div>
-    <div class="window" id="stage" aria-live="polite">
-      <div class="window-bar">
-        <span class="crumbs"><span class="muted">Overtures</span><span class="sep">›</span>Meridian Health, finalist demo</span>
-        <span class="chips"><span class="chip">3 executives</span><span class="chip">6 receipts</span><span class="chip ok">Ready to rehearse</span></span>
-      </div>
-      <div class="window-body">
-        <figure class="said">
-          <figcaption>They said</figcaption>
-          <blockquote id="said-quote">“A nurse navigator opens eleven screens to answer one question.”</blockquote>
-          <cite id="said-source">Dana Okafor, CIO, on The Operating Room podcast, October 2026</cite>
-        </figure>
-        <figure class="say">
-          <figcaption>You say</figcaption>
-          <p id="say-line">“Dana, you said a nurse navigator opens eleven screens to answer one question. Let's answer one in a single screen.”</p>
-          <cite id="say-scene">Opening scene, on the Patient 360 screen</cite>
-        </figure>
-      </div>
-    </div>
-    <div class="under">
-      <p class="note">A fictional client, from the sample Overture</p>
-      <div class="bars" id="dots" role="tablist" aria-label="Examples"></div>
-    </div>
+  <section class="wrap statement">
+    <p>Hours of preparation, distilled into minutes. <span class="accent">The quotes, the requirements and the talk track, gathered in one place, each line traced back to where it began.</span></p>
   </section>
 
-  <section class="how" id="how">
-    <p class="eyebrow">HOW ETOILE WORKS</p><h2>Four moves. One sharper demo.</h2><p class="section-lede">A repeatable workflow that turns research into a confident, evidence-backed narrative.</p>
-    <ol class="passes">
-      <li><h3>Read the room</h3><p>Each executive's priorities, pain points and favorite phrases, each with the exact quote, source and date.</p></li>
-      <li><h3>Follow the money</h3><p>The RFP's must-have requirements, evaluation weights, timeline and named systems, by section number.</p></li>
-      <li><h3>Compare said with funded</h3><p>Every theme lands in one square of the grid below, which decides where it goes in the demo.</p></li>
-      <li><h3>Write the Overture</h3><p>Scenes with the hook, exact clicks, the line that lands it, likely pushback and persona switches, timed to the meeting.</p></li>
+  <section class="wrap how" id="how" aria-labelledby="how-title">
+    <h2 id="how-title" class="sr-only">How Étoile works</h2>
+    <ol class="acts">
+      <li><span class="mono red">01</span><div><h3>Read the room</h3><p>What each leader cares about, worries over and keeps coming back to, in their own words, with the source and the date.</p></div></li>
+      <li><span class="mono red">02</span><div><h3>Read between the lines</h3><p>What the RFP truly requires, how it weighs each part, and the timeline and systems it names, section by section.</p></div></li>
+      <li><span class="mono red">03</span><div><h3>Choose what to show</h3><p>Every theme finds its square on the grid, and the square decides its moment in the demo.</p></div></li>
+      <li><span class="mono red">04</span><div><h3>Write the Overture</h3><p>Scenes with a hook, the exact clicks, the line that lands, the pushback to expect and when to change personas, timed to the minute.</p></div></li>
     </ol>
+  </section>
 
-    <div class="grid2x2" aria-label="Said versus funded">
-      <div class="axis-y" aria-hidden="true">In the RFP</div>
-      <div class="axis-x" aria-hidden="true">Said in public</div>
-      <div class="q q1"><h4>Lead with it</h4><p>Said it and funded it. The room already agrees, so open here.</p></div>
-      <div class="q q2"><h4>Cover it and move on</h4><p>Funded but never mentioned. Show it cleanly and keep the pace.</p></div>
-      <div class="q q3"><h4>Plant a seed</h4><p>Said but not funded yet. Mention it lightly as what comes next.</p></div>
-      <div class="q q4"><h4>Leave it out</h4><p>Neither said nor funded. It doesn't earn time in the room.</p></div>
-      <span class="tick yes-x" aria-hidden="true">yes</span><span class="tick no-x" aria-hidden="true">no</span>
-      <span class="tick yes-y" aria-hidden="true">yes</span><span class="tick no-y" aria-hidden="true">no</span>
+  <section class="stage-dark" aria-labelledby="grid-title">
+    <div class="glow glow-dark" aria-hidden="true"></div>
+    <div class="dots dots-dark" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="mono center blush">Said vs. funded</p>
+      <h2 id="grid-title" class="center">Not every theme<br /><span class="soft">earns time in the room.</span></h2>
+      <div class="grid2x2">
+        <div class="q q-lead"><p class="mono">Said · in the RFP</p><h3>Lead with it</h3><p>They’ve said it and funded it. The room already agrees, so begin here.</p></div>
+        <div class="q"><p class="mono">Never said · in the RFP</p><h3>Cover it, move on</h3><p>Funded, but never spoken. Show it cleanly and keep the rhythm.</p></div>
+        <div class="q"><p class="mono">Said · not in the RFP</p><h3>Plant a seed</h3><p>Spoken, but not yet funded. Mention it softly, as what comes next.</p></div>
+        <div class="q q-out"><p class="mono">Neither</p><h3>Leave it out</h3><p>Neither said nor funded. Let it rest.</p></div>
+      </div>
     </div>
   </section>
 
   <main class="studio" id="studio">
-    <p class="eyebrow">ETOILE STUDIO</p><h2>Build your next Overture.</h2><p class="section-lede">Bring the source material. Choose the depth you need. Leave with a talk track your team can rehearse.</p>
-    <div class="window studio-window">
-      <div class="window-bar">
-        <span class="crumbs"><span class="muted">Studio</span><span class="sep">›</span>New Overture</span>
-        <span class="chips"><span class="chip">Secure API connection</span></span>
-      </div>
+    <div class="glow glow-studio" aria-hidden="true"></div>
+    <div class="wrap studio-inner">
       <div class="desk">
         <section class="inputs" aria-label="Inputs">
-          <div class="row3">
+          <h2>Compose your Overture.<br /><span class="accent">Bring everything they’ve said.</span></h2>
+
+          <div class="card row3">
             <label>Client<input id="client" placeholder="Meridian Health" /></label>
             <label>Meeting<input id="meeting" placeholder="Finalist demo" /></label>
             <label>Date<input id="date" type="date" /></label>
           </div>
 
-          <label>Executive transcripts
-            <span class="hint">Podcasts, interviews, keynotes, earnings calls. Include who spoke, their title, the source and the date.</span>
-            <textarea id="transcripts" rows="8" placeholder="Dana Okafor, CIO, The Operating Room podcast, Oct 2026&#10;[04:12] Our frontline teams are drowning in clicks…"></textarea>
-          </label>
-          <label class="file">Add transcript files (.txt, .md, .vtt, .srt)<input id="files" type="file" accept=".txt,.md,.vtt,.srt" multiple /></label>
-
-          <label>RFP or procurement notes
-            <span class="hint">Requirements with section numbers, evaluation criteria and timeline.</span>
-            <textarea id="rfp" rows="6" placeholder="§2.1 Unified console…"></textarea>
-          </label>
-
-          <div class="row2">
-            <label>Demo flow
-              <span class="hint">The product, its screens and the personas you can switch between.</span>
-              <textarea id="flow" rows="4"></textarea>
+          <div class="card">
+            <div class="card-head"><h3>The room</h3><span class="mono red">01</span></div>
+            <label>Executive transcripts: podcasts, interviews, keynotes, earnings calls. Include who spoke, their title, the source and the date.
+              <textarea id="transcripts" rows="7" placeholder="Dana Okafor, CIO, The Operating Room podcast, Oct 2026&#10;[04:12] …"></textarea>
             </label>
-            <label>Meeting context
-              <span class="hint">Who's in the room, how long you have, and the goal.</span>
-              <textarea id="context" rows="4"></textarea>
+            <label class="file">Add files · .txt .md .vtt .srt<input id="files" type="file" accept=".txt,.md,.vtt,.srt" multiple /></label>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>The money</h3><span class="mono red">02</span></div>
+            <label>RFP or procurement notes: requirements with section numbers, evaluation criteria and timeline.
+              <textarea id="rfp" rows="5" placeholder="§2.1 Unified console…"></textarea>
             </label>
           </div>
 
-          <fieldset class="modes">
-            <legend>What do you need?</legend>
-            <div id="modes"></div>
-          </fieldset>
-
-          <details class="key" id="keybox">
-            <summary>Generation API key (optional if Étoile is configured)</summary>
-            <p class="hint">If Étoile has a server-managed Anthropic key, you can leave this blank. Otherwise your key is sent to Étoile's server for one request and forwarded to Anthropic; Étoile does not store it. If you choose Remember, it is saved in this browser only. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
+          <div class="card">
+            <div class="card-head"><h3>The stage</h3><span class="mono red">03</span></div>
             <div class="row2">
-              <label>API key<input id="apikey" type="password" autocomplete="off" placeholder="Optional when server key is configured" /></label>
-              <label>Model
-                <select id="model">
-                  <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
-                  <option value="claude-opus-5-5">Claude Opus 5.5</option>
-                  <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
-                </select>
+              <label>Demo flow: the product, its screens, the personas
+                <textarea id="flow" rows="3"></textarea>
+              </label>
+              <label>Meeting context: who’s there, how long, the goal
+                <textarea id="context" rows="3"></textarea>
               </label>
             </div>
-            <label class="check"><input id="remember" type="checkbox" /> Remember my key on this device</label>
-          </details>
+          </div>
+
+          <div class="card">
+            <fieldset class="modes">
+              <legend>What do you need?</legend>
+              <div id="modes"></div>
+            </fieldset>
+
+            <details class="key" id="keybox">
+              <summary>Anthropic API key and model</summary>
+              <p class="fine">If Étoile has a server-managed key, leave this blank. Otherwise your key is sent through Étoile’s server for one request and forwarded to Anthropic; it is never stored there. Choose Remember to keep it in this browser only. Get a key at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>.</p>
+              <div class="row2">
+                <label>API key<input id="apikey" type="password" autocomplete="off" placeholder="sk-ant-…" /></label>
+                <label>Model
+                  <select id="model">
+                    <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+                    <option value="claude-opus-5-5">Claude Opus 5.5</option>
+                    <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
+                  </select>
+                </label>
+              </div>
+              <label class="check"><input id="remember" type="checkbox" /> Remember my key in this browser</label>
+            </details>
+          </div>
 
           <div class="actions">
-            <button id="run" class="pill dark">Write the Overture</button>
-            <button id="sample" class="pill light">Load the sample</button>
-            <span class="kbd">or press ⌘ Enter</span>
+            <button id="run" class="btn dark big">Write the Overture</button>
+            <button id="sample" class="btn light">Load the sample</button>
+            <span class="mono muted">or ⌘ Enter</span>
           </div>
           <p id="status" class="status" role="status"></p>
         </section>
 
-        <section class="programme" aria-label="Overture">
-          <div class="out-bar">
-            <span class="out-title">Your Overture</span>
-            <div>
-              <button id="copy" class="pill light small" disabled>Copy</button>
-              <button id="download" class="pill light small" disabled>Download</button>
+        <section class="programme" aria-label="Your Overture">
+          <div class="programme-bar">
+            <span class="window-title"><b class="dot" aria-hidden="true"></b>Your Overture</span>
+            <div class="programme-actions">
+              <button id="copy" class="btn light small" disabled>Copy</button>
+              <button id="download" class="btn light small" disabled>Download</button>
             </div>
           </div>
           <article id="out" class="md">
@@ -218,49 +206,77 @@
     </div>
   </main>
 
-<section class="integrations" id="integrations"><div class="section-intro"><p class="eyebrow">CONNECTED INTELLIGENCE</p><h2>Your customer context,<br/><span>all in one place.</span></h2><p>Connect the systems your team already uses. Search authorized accounts, documents and workspace knowledge, then bring findings into an Overture.</p></div><div class="integration-grid"><article class="integration-card"><div class="integration-brand"><span class="integration-monogram">S</span><span class="integration-name">Salesforce</span><span class="integration-status" id="salesforce-status">Checking…</span></div><p>Find account context and customer records from your Salesforce org.</p><div class="integration-actions"><button class="pill dark integration-connect" data-provider="salesforce">Connect Salesforce</button><button class="pill light integration-disconnect" data-provider="salesforce" hidden>Disconnect</button></div></article><article class="integration-card"><div class="integration-brand"><span class="integration-monogram">G</span><span class="integration-name">Google Drive</span><span class="integration-status" id="google-status">Checking…</span></div><p>Search approved Drive files and Google Docs for RFPs, notes and transcripts.</p><div class="integration-actions"><button class="pill dark integration-connect" data-provider="google">Connect Google Drive</button><button class="pill light integration-disconnect" data-provider="google" hidden>Disconnect</button></div></article><article class="integration-card"><div class="integration-brand"><span class="integration-monogram">N</span><span class="integration-name">Notion</span><span class="integration-status" id="notion-status">Checking…</span></div><p>Search internal playbooks, account plans and team research in Notion.</p><div class="integration-actions"><button class="pill dark integration-connect" data-provider="notion">Connect Notion</button><button class="pill light integration-disconnect" data-provider="notion" hidden>Disconnect</button></div></article><article class="integration-card"><div class="integration-brand"><span class="integration-monogram">W</span><span class="integration-name">Public web</span><span class="integration-status" id="web-status">Checking…</span></div><p>Research public executive interviews, earnings calls, announcements and market context.</p><p class="integration-note">Configured by the Étoile owner with a search API key.</p></article></div><div class="integration-search glass-search"><div class="search-topline"><span class="search-spark">✳</span><span>SEARCH CONNECTED SOURCES</span></div><label class="search-label" for="connected-query">Find context across your workspace</label><div class="search-field-wrap"><span class="search-icon">⌕</span><input id="connected-query" type="search" placeholder="Search an account, initiative, RFP or executive…"/><button class="search-submit" id="connected-search" type="button"><span>Search</span><b>↗</b></button></div><p class="search-footnote">Searches the connected sources you authorize and public-web research when configured. Each result is labeled by source.</p><div id="connected-results" class="connected-results" aria-live="polite"></div><button class="pill dark" id="build-from-sources" type="button" hidden>Build customer brief + Overture <span aria-hidden="true">↗</span></button><p class="search-footnote" id="source-readiness" aria-live="polite"></p></div><p class="integration-note">Connections require OAuth credentials configured by the Étoile owner in Vercel. Access is limited to the permissions granted to each connection. Disconnect at any time.</p><p id="integration-message" class="status" role="status"></p></section>
-  <section class="closing">
-    <div class="glow glow-close" aria-hidden="true"><i class="spark s5">✦</i><i class="spark s6">✦</i></div>
-    <h2><span>Walk into every demo prepared.</span> <span class="soft">Let Etoile turn the research into your story.</span></h2>
-    <p>Connect your customer context, bring your source material, and prepare with evidence.</p>
-    <a class="pill dark big" href="#studio">Write an Overture</a>
+  <section class="wrap modes-info" aria-labelledby="modes-title">
+    <h2 id="modes-title">Three ways in. <span class="accent">As deep as the moment asks.</span></h2>
+    <div class="three">
+      <div class="tile"><p class="mono muted">The full performance</p><h3>Overture</h3><p>The full talk track, scene by scene, timed to the meeting with room left for questions.</p></div>
+      <div class="tile"><p class="mono muted">Five minutes before</p><h3>Brief me</h3><p>Who’s in the room and what moves them, with receipts, in under 200 words.</p></div>
+      <div class="tile"><p class="mono muted">The next act</p><h3>What’s coming?</h3><p>What they’re likely to reach for next, and the signals pointing there.</p></div>
+    </div>
   </section>
 
-  <section class="trust" id="privacy">
-    <div><h4>Never invents a quote</h4><p>Every hook traces to a quote or an RFP section, and anything without a source is marked inferred.</p></div>
-    <div><h4>Your key is not stored</h4><p>Etoile forwards your key to Anthropic for the request and does not store it. An owner-managed server key can also be configured in Vercel.</p></div>
-    <div><h4>Controlled data access</h4><p>Provider tokens are encrypted in secure, HttpOnly browser cookies. This connection model is intended for an early pilot, not multi-user enterprise identity. Review provider terms and your organization&#39;s policies before connecting sensitive data.</p></div>
-    <div><h4>Ready to use</h4><p>Copy your Overture as Markdown or download it, then drop it into your notes or deck.</p></div>
+  <section class="integrations" id="integrations" aria-labelledby="int-title">
+    <div class="wrap">
+      <h2 id="int-title">Bring your own context. <span class="accent">Read only, always.</span></h2>
+      <p class="section-lede">Connect the places your team already keeps its notes. Étoile searches what you authorize and labels every result by source.</p>
+      <div class="integration-grid">
+        <article class="integration-card"><div class="integration-brand"><span class="integration-monogram">S</span><span class="integration-name">Salesforce</span><span class="integration-status" id="salesforce-status">Checking…</span></div><p>Account context and customer records from your org.</p><div class="integration-actions"><button class="btn dark small integration-connect" data-provider="salesforce">Connect Salesforce</button><button class="btn light small integration-disconnect" data-provider="salesforce" hidden>Disconnect</button></div></article>
+        <article class="integration-card"><div class="integration-brand"><span class="integration-monogram">G</span><span class="integration-name">Google Drive</span><span class="integration-status" id="google-status">Checking…</span></div><p>Approved Drive files and Docs: RFPs, notes and transcripts.</p><div class="integration-actions"><button class="btn dark small integration-connect" data-provider="google">Connect Google Drive</button><button class="btn light small integration-disconnect" data-provider="google" hidden>Disconnect</button></div></article>
+        <article class="integration-card"><div class="integration-brand"><span class="integration-monogram">N</span><span class="integration-name">Notion</span><span class="integration-status" id="notion-status">Checking…</span></div><p>Playbooks, account plans and team research.</p><div class="integration-actions"><button class="btn dark small integration-connect" data-provider="notion">Connect Notion</button><button class="btn light small integration-disconnect" data-provider="notion" hidden>Disconnect</button></div></article>
+        <article class="integration-card"><div class="integration-brand"><span class="integration-monogram">W</span><span class="integration-name">Public web</span><span class="integration-status" id="web-status">Checking…</span></div><p>Public interviews, earnings calls and announcements.</p><p class="fine">Configured by the Étoile owner with a search key.</p></article>
+      </div>
+      <div class="ask ask-sources">
+        <div class="ask-row">
+          <label class="ask-label" for="connected-query">Search sources</label>
+          <input id="connected-query" type="search" placeholder="An account, initiative, RFP or executive…" />
+          <button class="btn dark" id="connected-search" type="button">Search</button>
+        </div>
+      </div>
+      <div id="connected-results" class="connected-results" aria-live="polite"></div>
+      <button class="btn dark" id="build-from-sources" type="button" hidden>Build the brief and Overture</button>
+      <p class="fine" id="source-readiness" aria-live="polite"></p>
+      <p class="fine">Connections need OAuth credentials set up by the Étoile owner. Access is limited to what each connection allows, and you can disconnect at any time.</p>
+      <p id="integration-message" class="status" role="status"></p>
+    </div>
   </section>
 
-    <section class="faq" id="faq">
-    <div class="faq-inner">
-      <div class="faq-heading">
-        <p class="eyebrow">GOOD TO KNOW</p>
-        <h2>Clarity before the conversation.</h2>
-        <p>A few details about what Étoile does, what you bring, and how your material is handled.</p>
-        <a class="faq-contact" href="#studio">Start an Overture <span>↗</span></a>
+  <section class="wrap trust" id="privacy" aria-label="How your material is handled">
+    <div><h3>Never invents a quote</h3><p>When there’s no source, Étoile says so: “no receipt, inferred.”</p></div>
+    <div><h3>Your key isn’t stored</h3><p>It’s forwarded to Anthropic for your request, never kept on the server, and stays in your browser only if you ask.</p></div>
+    <div><h3>Careful with access</h3><p>Source tokens live in secure, HttpOnly cookies, built for an early pilot. Check your organization’s policies before connecting sensitive material.</p></div>
+    <div><h3>Ready to rehearse</h3><p>Copy it or download it, then carry it into your notes or your deck.</p></div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-inner">
+      <div>
+        <h2 id="faq-title">Good to know.</h2>
+        <p class="section-lede">What Étoile makes, what to bring, and how your material is handled.</p>
       </div>
       <div class="faq-list">
-        <details><summary>What does Étoile create?</summary><p>Étoile turns executive interviews and remarks, customer context, and RFP or procurement notes into a structured demo Overture: a scene-by-scene narrative with talk tracks, evidence, and source references.</p></details>
-        <details><summary>What should I bring to Studio?</summary><p>Bring executive transcripts or notes, the RFP or procurement requirements, your demo flow, and meeting context. Speaker names, titles, dates, and source references help make the resulting Overture easier to verify.</p></details>
-        <details><summary>Does the introductory search box search the web?</summary><p>The introductory search can search connected Salesforce, Google Drive and Notion sources, plus public web results when the owner configures a search provider. Without a configured source, it carries your question into Studio.</p></details>
-        <details><summary>Which tools can I connect?</summary><p>Étoile can connect read-only to Salesforce Accounts and Opportunities, Google Drive and Google Docs, and Notion pages shared with the integration. Public web search can be enabled separately by configuring a search API key. These integrations retrieve source material; they do not write back to connected systems.</p></details>
-        <details><summary>How does Étoile handle evidence?</summary><p>Étoile is designed to connect insights to the source material you provide. Review each quote, citation, and inferred theme against the original material before using an Overture with a customer.</p></details>
-        <details><summary>Where is my information processed?</summary><p>Connected-source searches run through Etoile API routes and authorized provider APIs. OAuth tokens are encrypted in secure, HttpOnly cookies in your browser session. Overture generation is forwarded to Anthropic using either the owner-managed server key or the API key you enter in Studio. Review all provider terms before submitting confidential material.</p></details>
-        <details><summary>Do I need an account?</summary><p>The fictional sample works without an account. Connecting Salesforce, Google Drive or Notion requires the provider connection to be configured and authorized. Generating an Overture requires either an owner-configured server key or your Claude API key in Studio.</p></details>
-        <details><summary>Can I share the finished Overture?</summary><p>Yes. Copy the output as Markdown or download it, then share it through your team's usual document or collaboration workflow.</p></details>
+        <details><summary>What does Étoile create?</summary><p>A structured demo Overture: a scene-by-scene talk track built from executive remarks, customer context and the RFP, with evidence and a source for each line.</p></details>
+        <details><summary>What should I bring to the Studio?</summary><p>Executive transcripts or notes, the RFP or procurement requirements, your demo flow and the meeting context. Names, titles, dates and sources make the Overture easier to verify.</p></details>
+        <details><summary>Does the Ask box search the web?</summary><p>It searches your connected Salesforce, Google Drive and Notion sources, plus the public web when the owner sets up a search provider. Without a connected source, it carries your question into the Studio.</p></details>
+        <details><summary>Which tools can I connect?</summary><p>Salesforce Accounts and Opportunities, Google Drive and Docs, and Notion pages shared with the integration, all read only. Public web search can be enabled separately.</p></details>
+        <details><summary>How does Étoile handle evidence?</summary><p>It ties each insight to the material you provide and marks anything without a source as inferred. Check every quote against the original before you use it with a customer.</p></details>
+        <details><summary>Where is my information processed?</summary><p>Source searches run through Étoile’s API routes and the providers you authorize. Generation is forwarded to Anthropic with the owner’s server key or the key you enter.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. The fictional sample works right away. Generating needs a server key or your own Anthropic key, and connecting a source needs that provider to be set up.</p></details>
       </div>
     </div>
   </section>
 
-<footer>
-    <div class="foot-top">
-      <p class="foot-line"><span>Demo talk tracks</span> <span class="soft">from what executives actually said.</span></p>
-      <span class="brand brand-footer"><span>etoile</span></span>
+  <section class="closing">
+    <div class="glow glow-close" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2>Know the room<br /><span class="accent">before the curtain goes up.</span></h2>
+      <a class="btn dark big" href="#studio">Write an Overture</a>
     </div>
-    <div class="foot-bottom">
-      <span>Built for the moments that matter.</span><span>© Etoile</span>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <span>Made by <a href="https://www.elizabeth-xu.com">Elizabeth Xu</a>, shaped by the talk tracks she wrote every Sunday before an executive demo.</span>
+      <span>Built with Claude · MIT licensed</span>
     </div>
   </footer>
 
