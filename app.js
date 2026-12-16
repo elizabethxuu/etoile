@@ -73,16 +73,16 @@ function status(msg, err = false) {
 // Hero: what they said, and what you'll say back (fictional sample client)
 const PAIRS = [
   {
-    said: "“A nurse navigator opens eleven screens to answer one question.”",
+    said: "“I want AI that gives a care coordinator back an hour a day.”",
     source: "Dana Okafor, CIO, on The Operating Room podcast, October 2026",
-    say: "“Dana, you said a nurse navigator opens eleven screens to answer one question. Let's answer one in a single screen.”",
-    scene: "Opening scene, on the Patient 360 screen",
+    say: "“Dana, you asked for an hour back. Here’s where your coordinators find it.”",
+    scene: "Opening scene, on the care coordinator workspace",
   },
   {
-    said: "“I will not buy another silo.”",
+    said: "“Long term, I think the front door is the phone.”",
     source: "Dana Okafor, CIO, on The Operating Room podcast, October 2026",
-    say: "“Dana, you spent two years getting to one patient record. We're not here to give you a second one.”",
-    scene: "Scene three, on the record's Epic source badge",
+    say: "“Dana, you see the phone as the front door. Let’s open it together.”",
+    scene: "Scene three, on the call follow-up queue",
   },
   {
     said: "“We're targeting a fifteen percent reduction in avoidable no-shows next fiscal year.”",
