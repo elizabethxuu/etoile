@@ -9,6 +9,7 @@ import { renderMarkdown } from "./md.js";
 import { SYSTEM_PROMPT, MODES } from "./prompt.js";
 import { SAMPLE_INPUTS, SAMPLE_OUTPUT } from "./sample.js";
 import { parseScenes, openRehearsal } from "./rehearsal.js";
+import "./motion.js";
 
 const $ = (id) => document.getElementById(id);
 const KEY_STORE = "etoile.apikey";
@@ -209,10 +210,10 @@ if (introForm) {
       else status("Your question is in the meeting brief. Connect a source or add transcripts and an RFP, then choose what Etoile should prepare.");
     }, reduceMotion ? 0 : 500);
   });
-  introForm.querySelectorAll("[data-query]").forEach((button) => {
+  document.querySelectorAll("[data-query]").forEach((button) => {
     button.addEventListener("click", () => {
       introQuery.value = button.dataset.query;
-      introQuery.focus();
+      introForm.requestSubmit();
     });
   });
 }
@@ -318,6 +319,25 @@ function rehearseNow(e) {
   openRehearsal(parseScenes(markdown), $("client").value.trim() || "Your Overture");
 }
 $("nav-rehearse")?.addEventListener("click", rehearseNow);
+
+// "Three ways in" tiles pick that mode, then open the Studio.
+document.querySelectorAll(".tile[data-mode]").forEach((tile) => {
+  tile.addEventListener("click", () => {
+    const input = document.querySelector(`#modes input[value="${tile.dataset.mode}"]`);
+    if (input && !input.checked) { input.checked = true; input.dispatchEvent(new Event("change")); }
+    goToStudio();
+  });
+});
+
+// Links to the Studio land you in the first empty field, ready to type.
+function goToStudio() {
+  $("studio").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  const first = ["client", "transcripts"].map($).find((f) => f && !f.value.trim()) || $("transcripts");
+  window.setTimeout(() => first?.focus({ preventScroll: true }), reduceMotion ? 0 : 600);
+}
+document.querySelectorAll('a[href="#studio"]:not(#nav-rehearse)').forEach((a) => {
+  a.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", "#studio"); goToStudio(); });
+});
 $("try-rehearse")?.addEventListener("click", rehearseNow);
 
 $("rehearse")?.addEventListener("click", () => {

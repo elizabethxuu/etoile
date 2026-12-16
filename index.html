@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>(function(r){r.classList.add("js");setTimeout(function(){if(!r.classList.contains("motion-ready"))r.classList.add("no-motion")},2500)})(document.documentElement)</script>
 </head>
 <body>
   <a class="skip" href="#studio">Skip to the Studio</a>
@@ -43,18 +44,18 @@
     <div class="glow glow-hero" aria-hidden="true"></div>
     <div class="dots" aria-hidden="true"></div>
     <div class="wrap hero-inner">
-      <a class="eyebrow-pill" href="#platform">Born from thirty executive demos<i aria-hidden="true"></i><span>Read a sample ›</span></a>
-      <h1>Walk into the demo<br /><span class="accent">already knowing what they said.</span></h1>
-      <p class="lede">Étoile listens to what leaders say in public, reads what the RFP is truly willing to fund, and composes your demo scene by scene. Every line arrives with its receipt.</p>
+      <a class="eyebrow-pill enter" style="--d:0" href="#platform">Born from thirty executive demos<i aria-hidden="true"></i><span>Read a sample ›</span></a>
+      <h1><span class="enter line" style="--d:1">Walk into the demo</span><br /><span class="accent enter line" style="--d:2">already knowing what they said.</span></h1>
+      <p class="lede enter" style="--d:3">Étoile listens to what leaders say in public, reads what the RFP is truly willing to fund, and composes your demo scene by scene. Every line arrives with its receipt.</p>
 
-      <form class="ask" id="intro-search-form" role="search" aria-label="Ask Étoile">
+      <form class="ask enter" style="--d:4" id="intro-search-form" role="search" aria-label="Ask Étoile">
         <div class="ask-row">
           <label class="ask-label" for="intro-query">Ask Étoile</label>
           <input id="intro-query" type="text" autocomplete="off" placeholder="I’m preparing a demo for a healthcare CIO…" />
           <button class="btn dark" type="submit">Prepare</button>
         </div>
       </form>
-      <div class="chips-row">
+      <div class="chips-row enter" style="--d:5">
         <button type="button" class="chip" data-query="Find the buying signals in this opportunity and help me shape the opening.">Find buying signals</button>
         <button type="button" class="chip" data-query="Help me prepare an executive briefing before the customer meeting.">Brief me before a meeting</button>
         <button type="button" class="chip" data-query="Turn the RFP and executive interviews into a scene-by-scene demo.">Build an Overture</button>
@@ -63,7 +64,7 @@
     </div>
 
     <section class="wrap showcase" id="platform" aria-label="Example from the sample Overture">
-      <div class="window" id="stage" aria-live="polite">
+      <div class="window enter" style="--d:6" id="stage" aria-live="polite">
         <div class="window-bar">
           <span class="window-title"><b class="dot" aria-hidden="true"></b>Overture · Meridian Health, finalist demo</span>
           <span class="mono">3 executives · 6 receipts · ready to rehearse</span>
@@ -89,12 +90,12 @@
   </header>
 
   <section class="wrap statement">
-    <p>Hours of preparation, distilled into minutes. <span class="accent">The quotes, the requirements and the talk track, gathered in one place, each line traced back to where it began.</span></p>
+    <p data-reveal>Hours of preparation, distilled into minutes. <span class="accent">The quotes, the requirements and the talk track, gathered in one place, each line traced back to where it began.</span></p>
   </section>
 
   <section class="wrap how" id="how" aria-labelledby="how-title">
     <h2 id="how-title" class="sr-only">How Étoile works</h2>
-    <ol class="acts">
+    <ol class="acts" data-stagger>
       <li><span class="mono red">01</span><div><h3>Read the room</h3><p>What each leader cares about, worries over and keeps coming back to, in their own words, with the source and the date.</p></div></li>
       <li><span class="mono red">02</span><div><h3>Read between the lines</h3><p>What the RFP truly requires, how it weighs each part, and the timeline and systems it names, section by section.</p></div></li>
       <li><span class="mono red">03</span><div><h3>Choose what to show</h3><p>Every theme finds its square on the grid, and the square decides its moment in the demo.</p></div></li>
@@ -107,8 +108,8 @@
     <div class="dots dots-dark" aria-hidden="true"></div>
     <div class="wrap">
       <p class="mono center blush">Said vs. funded</p>
-      <h2 id="grid-title" class="center">Not every theme<br /><span class="soft">earns time in the room.</span></h2>
-      <div class="grid2x2">
+      <h2 id="grid-title" class="center" data-reveal>Not every theme<br /><span class="soft">earns time in the room.</span></h2>
+      <div class="grid2x2" data-stagger>
         <div class="q q-lead"><p class="mono">Said · in the RFP</p><h3>Lead with it</h3><p>They’ve said it and funded it. The room already agrees, so begin here.</p></div>
         <div class="q"><p class="mono">Never said · in the RFP</p><h3>Cover it, move on</h3><p>Funded, but never spoken. Show it cleanly and keep the rhythm.</p></div>
         <div class="q"><p class="mono">Said · not in the RFP</p><h3>Plant a seed</h3><p>Spoken, but not yet funded. Mention it softly, as what comes next.</p></div>
@@ -122,7 +123,7 @@
     <div class="wrap studio-inner">
       <div class="desk">
         <section class="inputs" aria-label="Inputs">
-          <h2>Compose your Overture.<br /><span class="accent">Bring everything they’ve said.</span></h2>
+          <h2 data-reveal>Compose your Overture.<br /><span class="accent">Bring everything they’ve said.</span></h2>
 
           <div class="card row3">
             <label>Client<input id="client" placeholder="Meridian Health" /></label>
@@ -188,7 +189,7 @@
           <p id="status" class="status" role="status"></p>
         </section>
 
-        <section class="programme" aria-label="Your Overture">
+        <section class="programme" aria-label="Your Overture" data-reveal>
           <div class="programme-bar">
             <span class="window-title"><b class="dot" aria-hidden="true"></b>Your Overture</span>
             <div class="programme-actions">
@@ -209,13 +210,13 @@
   </main>
 
   <section class="wrap modes-info" aria-labelledby="modes-title">
-    <h2 id="modes-title">Three ways in. <span class="accent">As deep as the moment asks.</span></h2>
-    <div class="three">
-      <div class="tile"><p class="mono muted">The full performance</p><h3>Overture</h3><p>The full talk track, scene by scene, timed to the meeting with room left for questions.</p></div>
-      <div class="tile"><p class="mono muted">Five minutes before</p><h3>Brief me</h3><p>Who’s in the room and what moves them, with receipts, in under 200 words.</p></div>
-      <div class="tile"><p class="mono muted">The next act</p><h3>What’s coming?</h3><p>What they’re likely to reach for next, and the signals pointing there.</p></div>
+    <h2 id="modes-title" data-reveal>Three ways in. <span class="accent">As deep as the moment asks.</span></h2>
+    <div class="three" data-stagger>
+      <button type="button" class="tile" data-mode="overture"><span class="mono muted">The full performance</span><h3>Overture</h3><span class="tile-text">The full talk track, scene by scene, timed to the meeting with room left for questions.</span><span class="tile-go">Start here <span aria-hidden="true">→</span></span></button>
+      <button type="button" class="tile" data-mode="brief"><span class="mono muted">Five minutes before</span><h3>Brief me</h3><span class="tile-text">Who’s in the room and what moves them, with receipts, in under 200 words.</span><span class="tile-go">Start here <span aria-hidden="true">→</span></span></button>
+      <button type="button" class="tile" data-mode="coming"><span class="mono muted">The next act</span><h3>What’s coming?</h3><span class="tile-text">What they’re likely to reach for next, and the signals pointing there.</span><span class="tile-go">Start here <span aria-hidden="true">→</span></span></button>
     </div>
-    <div class="rehearse-cta">
+    <div class="rehearse-cta" data-reveal>
       <div>
         <p class="mono red">Then, the dress rehearsal</p>
         <p class="rehearse-line">Step through your Overture scene by scene, with a timer for every moment and a checklist to mark each one done.</p>
@@ -226,9 +227,9 @@
 
   <section class="integrations" id="integrations" aria-labelledby="int-title">
     <div class="wrap">
-      <h2 id="int-title">Bring your own context. <span class="accent">Read only, always.</span></h2>
+      <h2 id="int-title" data-reveal>Bring your own context. <span class="accent">Read only, always.</span></h2>
       <p class="section-lede">Connect the places your team already keeps its notes. Étoile searches what you authorize and labels every result by source.</p>
-      <div class="integration-grid">
+      <div class="integration-grid" data-stagger>
         <article class="integration-card"><div class="integration-brand"><span class="integration-monogram">S</span><span class="integration-name">Salesforce</span><span class="integration-status" id="salesforce-status">Checking…</span></div><p>Account context and customer records from your org.</p><div class="integration-actions"><button class="btn dark small integration-connect" data-provider="salesforce">Connect Salesforce</button><button class="btn light small integration-disconnect" data-provider="salesforce" hidden>Disconnect</button></div></article>
         <article class="integration-card"><div class="integration-brand"><span class="integration-monogram">G</span><span class="integration-name">Google Drive</span><span class="integration-status" id="google-status">Checking…</span></div><p>Approved Drive files and Docs: RFPs, notes and transcripts.</p><div class="integration-actions"><button class="btn dark small integration-connect" data-provider="google">Connect Google Drive</button><button class="btn light small integration-disconnect" data-provider="google" hidden>Disconnect</button></div></article>
         <article class="integration-card"><div class="integration-brand"><span class="integration-monogram">N</span><span class="integration-name">Notion</span><span class="integration-status" id="notion-status">Checking…</span></div><p>Playbooks, account plans and team research.</p><div class="integration-actions"><button class="btn dark small integration-connect" data-provider="notion">Connect Notion</button><button class="btn light small integration-disconnect" data-provider="notion" hidden>Disconnect</button></div></article>
@@ -249,7 +250,7 @@
     </div>
   </section>
 
-  <section class="wrap trust" id="privacy" aria-label="How your material is handled">
+  <section class="wrap trust" id="privacy" aria-label="How your material is handled" data-stagger>
     <div><h3>Never invents a quote</h3><p>When there’s no source, Étoile says so: “no receipt, inferred.”</p></div>
     <div><h3>Your key isn’t stored</h3><p>It’s forwarded to Anthropic for your request, never kept on the server, and stays in your browser only if you ask.</p></div>
     <div><h3>Careful with access</h3><p>Source tokens live in secure, HttpOnly cookies, built for an early pilot. Check your organization’s policies before connecting sensitive material.</p></div>
@@ -262,7 +263,7 @@
         <h2 id="faq-title">Good to know.</h2>
         <p class="section-lede">What Étoile makes, what to bring, and how your material is handled.</p>
       </div>
-      <div class="faq-list">
+      <div class="faq-list" data-stagger>
         <details><summary>What does Étoile create?</summary><p>A structured demo Overture: a scene-by-scene talk track built from executive remarks, customer context and the RFP, with evidence and a source for each line.</p></details>
         <details><summary>What should I bring to the Studio?</summary><p>Executive transcripts or notes, the RFP or procurement requirements, your demo flow and the meeting context. Names, titles, dates and sources make the Overture easier to verify.</p></details>
         <details><summary>Does the Ask box search the web?</summary><p>It searches your connected Salesforce, Google Drive and Notion sources, plus the public web when the owner sets up a search provider. Without a connected source, it carries your question into the Studio.</p></details>
@@ -277,7 +278,7 @@
   <section class="closing">
     <div class="glow glow-close" aria-hidden="true"></div>
     <div class="wrap">
-      <h2>Know the room<br /><span class="accent">before the curtain goes up.</span></h2>
+      <h2 data-reveal>Know the room<br /><span class="accent">before the curtain goes up.</span></h2>
       <a class="btn dark big" href="#studio">Write an Overture</a>
     </div>
   </section>
