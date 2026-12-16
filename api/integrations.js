@@ -37,7 +37,11 @@ function setCookie(res, name, value, maxAge = 60 * 60 * 24 * 30) {
 function clearCookie(res, name) { setCookie(res, name, "", 0); }
 function json(res, status, body) { res.status(status).setHeader("Content-Type", "application/json; charset=utf-8").end(JSON.stringify(body)); }
 function appUrl(req) {
-  return (process.env.APP_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : `${req.headers["x-forwarded-proto"] || "https"}://${req.headers.host}`)).replace(/\/$/, "");
+  // Prefer APP_URL; otherwise use the host the visitor is actually on, so the
+  // OAuth callback matches the registered URL and the state cookie's domain.
+  const host = req.headers["x-forwarded-host"] || req.headers.host;
+  const proto = req.headers["x-forwarded-proto"] || "https";
+  return (process.env.APP_URL || `${proto}://${host}`).replace(/\/$/, "");
 }
 function redirect(res, url) { res.statusCode = 302; res.setHeader("Location", url); res.end(); }
 function callbackUrl(req) { return `${appUrl(req)}/api/integrations?action=callback`; }
@@ -53,7 +57,7 @@ function providerConfig(provider) {
 }
 function configured(provider) {
   const c = providerConfig(provider);
-  return !!(c && c.id && c.secret && process.env.ETOILE_SESSION_SECRET);
+  return !!(c && c.id && c.secret && (process.env.ETOILE_SESSION_SECRET || "").length >= 32);
 }
 function randomVerifier() { return crypto.randomBytes(32).toString("base64url"); }
 function challenge(verifier) { return crypto.createHash("sha256").update(verifier).digest("base64url"); }
@@ -196,11 +200,13 @@ export default async function handler(req, res) {
         auth.searchParams.set("code_challenge_method", "S256");
       }
       if (provider === "google") {
-        auth.searchParams.set("scope", "openid email https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/documents.readonly");
+        // drive.readonly covers search, Docs export and text downloads.
+        auth.searchParams.set("scope", "https://www.googleapis.com/auth/drive.readonly");
         auth.searchParams.set("access_type", "offline");
         auth.searchParams.set("prompt", "consent");
         auth.searchParams.set("include_granted_scopes", "true");
       }
+      if (provider === "salesforce") auth.searchParams.set("scope", "api refresh_token");
       if (provider === "notion") auth.searchParams.set("owner", "user");
       setCookie(res, COOKIE_PREFIX + provider, seal({ state, verifier, created_at:Date.now() }), 600);
       return redirect(res, auth.toString());
@@ -208,11 +214,11 @@ export default async function handler(req, res) {
     if (action === "callback" && req.method === "GET") {
       const jar = cookies(req);
       const p = valid.find(candidate => unseal(jar[COOKIE_PREFIX + candidate])?.state === req.query.state);
-      if (!p) return redirect(res, `${appUrl(req)}/?integration_error=invalid_state`);
+      if (!p) return redirect(res, `${appUrl(req)}/?integration_error=invalid_state#integrations`);
       const pending = unseal(jar[COOKIE_PREFIX + p]);
       clearCookie(res, COOKIE_PREFIX + p);
-      if (!pending || Date.now() - pending.created_at > 600000) return redirect(res, `${appUrl(req)}/?integration_error=invalid_state`);
-      if (req.query.error) return redirect(res, `${appUrl(req)}/?integration_error=${encodeURIComponent(req.query.error)}`);
+      if (!pending || Date.now() - pending.created_at > 600000) return redirect(res, `${appUrl(req)}/?integration_error=invalid_state#integrations`);
+      if (req.query.error) return redirect(res, `${appUrl(req)}/?integration_error=${encodeURIComponent(req.query.error)}#integrations`);
       try {
         const tokens = await exchange(p, req.query.code, pending.verifier, req);
         writeTokens(res, p, tokens);

@@ -370,16 +370,19 @@ async function refreshIntegrationStatus() {
     const data = await response.json();
     for (const [provider, item] of Object.entries(data.providers || {})) {
       const statusEl = $(provider + "-status");
-      if (statusEl) statusEl.textContent = item.connected ? "Connected" : item.configured ? "Not connected" : "Setup required";
+      if (statusEl) {
+        statusEl.textContent = item.connected ? (item.workspace ? `Connected · ${item.workspace}` : "Connected") : item.configured ? "Ready" : "Not set up yet";
+        statusEl.dataset.state = item.connected ? "connected" : item.configured ? "ready" : "setup";
+      }
       document.querySelectorAll(`.integration-connect[data-provider="${provider}"]`).forEach(button => {
         button.disabled = !item.configured;
-        button.textContent = item.connected ? "Reconnect" : item.configured ? "Connect " + providerNames[provider] : "Awaiting setup";
-        button.title = item.configured ? "" : "Add this provider's OAuth credentials in Vercel to enable connection.";
+        button.textContent = item.connected ? "Reconnect" : "Connect " + providerNames[provider];
+        button.title = item.configured ? "" : "This connection hasn't been set up on Étoile yet.";
       });
       document.querySelectorAll(`.integration-disconnect[data-provider="${provider}"]`).forEach(button => { button.hidden = !item.connected; });
     }
     const webStatus = $("web-status");
-    if (webStatus) webStatus.textContent = data.publicWebConfigured ? "Configured" : "Setup required";
+    if (webStatus) { webStatus.textContent = data.publicWebConfigured ? "On" : "Not set up yet"; webStatus.dataset.state = data.publicWebConfigured ? "connected" : "setup"; }
   } catch {
     integrationMessage("Integration status could not be loaded. Check that the site has deployed its API routes.", true);
   }
