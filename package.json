@@ -6,6 +6,6 @@
     "node": ">=20"
   },
   "scripts": {
-    "check": "node --check app.js && node --check api/generate.js && node --check api/integrations.js && node --check prompt.js && node --check md.js && node --check sample.js"
+    "check": "node --check app.js && node --check api/generate.js && node --check api/integrations.js && node --check prompt.js && node --check md.js && node --check sample.js && node --check rehearsal.js"
   }
 }

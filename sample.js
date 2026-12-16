@@ -69,8 +69,8 @@ We start with eleven screens collapsing into one, give Priya her hour back, prov
 
 🔄 **Persona switch:** Priya → Jordan. "Dana's next question is always whether we just built her another island, so let's check."
 
-### Scene 3 · Not another silo · Persona: Jordan, Ops Director · ~6 min
-- 🎯 **Hook:** "Dana, you spent two years getting to one patient record. We're not here to give you a second one."
+### Scene 3 · The whole patient · Persona: Jordan, Ops Director · ~6 min
+- 🎯 **Hook:** "Dana, you've built one record for every patient. Let's make it the place your teams love to work."
 - 🖱️ **Click:** Patient 360 → record source badge (Epic, FHIR) → Admin → Audit Log → filter to today's summary edit.
 - 👀 **Spotlight:** The Epic source badge, then the audit entry for Priya's edit from Scene 2.
 - 💬 **Land it:** "§2.4 and §4.1 in one minute: live from Epic, and every action is traceable."

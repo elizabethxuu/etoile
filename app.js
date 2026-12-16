@@ -8,6 +8,7 @@ fetch("/api/generate").then(r => r.json()).then(data => {
 import { renderMarkdown } from "./md.js";
 import { SYSTEM_PROMPT, MODES } from "./prompt.js";
 import { SAMPLE_INPUTS, SAMPLE_OUTPUT } from "./sample.js";
+import { parseScenes, openRehearsal } from "./rehearsal.js";
 
 const $ = (id) => document.getElementById(id);
 const KEY_STORE = "etoile.apikey";
@@ -63,6 +64,12 @@ function render(md, streaming = false) {
   const has = md.trim().length > 0;
   $("copy").disabled = !has;
   $("download").disabled = !has;
+  const rehearse = $("rehearse");
+  if (rehearse) {
+    const scenes = streaming ? [] : parseScenes(md);
+    rehearse.disabled = scenes.length === 0;
+    rehearse.title = scenes.length ? `Rehearse ${scenes.length} scenes with a timer` : "Write an Overture with scenes to rehearse it";
+  }
 }
 
 function status(msg, err = false) {
@@ -302,6 +309,12 @@ $("run").addEventListener("click", async () => {
 $("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(markdown); status("Copied as Markdown."); }
   catch { status("Couldn't copy. Use Download instead.", true); }
+});
+
+$("rehearse")?.addEventListener("click", () => {
+  const scenes = parseScenes(markdown);
+  if (!scenes.length) return status("This output has no scenes to rehearse. Write an Overture first.", true);
+  openRehearsal(scenes, $("client").value.trim() || "Your Overture");
 });
 
 $("download").addEventListener("click", () => {
