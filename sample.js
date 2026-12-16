@@ -25,7 +25,7 @@ We'll fund what pays back inside eighteen months.`,
 §7 Go-live within 9 months of award.`,
   flow: `Product: Lumen Service Cloud (fictional)
 Screens: Coordinator Console (home), Patient 360, Case with AI Summary, Outreach Studio (SMS/email), Ops Dashboard (no-show trends), Admin > Audit Log
-Personas: Priya, Care Coordinator; Jordan, Patient Access Ops Director`,
+Personas: Priya, Care Coordinator (internal app, Window 1); Jordan, Patient Access Ops Director (internal app, Window 2); Maria, patient (patient portal, incognito Window 3)`,
   context: `45-minute finalist demo. In the room: Dana Okafor (CIO), Marcus Bell (CFO), Lena Ruiz (Director of Patient Access, no public statements). Goal: make the final two and get a pilot scoped.`,
 };
 
@@ -51,6 +51,13 @@ export const SAMPLE_OUTPUT = `# Overture: Meridian Health · Finalist demo · Ja
 ## The Arc
 We start with eleven screens collapsing into one, give Priya her hour back, prove it all lives in Epic, then turn that hour into filled appointments. The finale is the CFO's own number on the dashboard.
 
+## Pre-flight
+- [ ] Window 1: Priya (Care Coordinator) logged in to the Coordinator Console
+- [ ] Window 2: Jordan (Ops Director) logged in, with Admin and the Audit Log permission already assigned
+- [ ] Window 3, incognito: Maria (patient) signed in to the patient portal, with the reminder text ready to open
+- [ ] Demo patient reset: one open case, an unsent summary, and an appointment for tomorrow
+- [ ] Ops Dashboard target line set to 15% and the "avoidable" filter saved
+
 ## Scenes
 
 ### Scene 1 · One question, one screen · Persona: Priya, Care Coordinator · ~8 min
@@ -67,7 +74,7 @@ We start with eleven screens collapsing into one, give Priya her hour back, prov
 - 💬 **Land it:** "About six minutes saved per case, times ten cases is the hour you asked for." *(Use the client's own case volume if Lena shares it.)*
 - ⚠️ **Expect pushback:** "What if the summary is wrong?" Answer: "Nothing saves without Priya's review, and every edit is logged."
 
-🔄 **Persona switch:** Priya → Jordan. "Dana's next question is always whether we just built her another island, so let's check."
+🔄 **Persona switch:** Priya → Jordan · Where: Window 2 · Off screen · "Dana's next question is always whether we just built her another island, so let's check."
 
 ### Scene 3 · The whole patient · Persona: Jordan, Ops Director · ~6 min
 - 🎯 **Hook:** "Dana, you've built one record for every patient. Let's make it the place your teams love to work."
@@ -75,6 +82,7 @@ We start with eleven screens collapsing into one, give Priya her hour back, prov
 - 👀 **Spotlight:** The Epic source badge, then the audit entry for Priya's edit from Scene 2.
 - 💬 **Land it:** "§2.4 and §4.1 in one minute: live from Epic, and every action is traceable."
 - ⚠️ **Expect pushback:** "How long does the Epic integration take?" Answer: give the honest implementation range and tie it to the §7 nine-month go-live.
+- 🎬 **Backstage:** On screen. Jordan already has the Audit Log permission from Pre-flight, so go straight to Admin. Don't open Setup or edit permissions live.
 
 ### Scene 4 · Filling the empty slots · Persona: Jordan, Ops Director · ~7 min
 - 🎯 **Hook:** "Marcus, you said every empty slot is revenue you already paid to staff."
@@ -82,6 +90,7 @@ We start with eleven screens collapsing into one, give Priya her hour back, prov
 - 👀 **Spotlight:** A reply showing up as a task where coordinators already work, not in a separate inbox.
 - 💬 **Land it:** "That's §3.5, and it closes the loop in the same workspace Dana asked for."
 - ⚠️ **Expect pushback:** "What about patients who only call?" Answer: plant the seed (see Backstage Notes) and don't overpromise.
+- 🎬 **Backstage:** Off screen. Stop share → Window 3 (incognito, Maria in the patient portal) → open the reminder link and tap "Confirm" → reshare Window 1 to show her reply arriving in Priya's console.
 
 ### Scene 5 · The number · Persona: Jordan, Ops Director · ~6 min
 - 🎯 **Hook:** "Marcus set the target at fifteen percent. Here's how you'd watch it."

@@ -9,6 +9,7 @@ const FIELD_NAMES = {
   "spotlight": "spotlight",
   "land it": "land",
   "expect pushback": "pushback",
+  "backstage": "backstage",
 };
 
 const clean = (s) => s
@@ -19,16 +20,53 @@ const clean = (s) => s
   .trim();
 
 // Returns [{ num, title, persona, minutes, hook, click, spotlight, land, pushback, notes[] }]
-export function parseScenes(md) {
+export function parseScenes(md) { return parseOverture(md).scenes; }
+
+// Backstage text like "Off screen. Stop share → ..." → { offscreen, text }
+function readBackstage(text) {
+  const m = text.match(/^\s*(off[\s-]?screen|on[\s-]?screen)\s*[.:·—-]?\s*/i);
+  const offscreen = m ? /^off/i.test(m[1]) : /stop shar/i.test(text);
+  return { offscreen, text: m ? text.slice(m[0].length).trim() : text };
+}
+// "Priya → Jordan · Where: Window 2 · Off screen · "line"" → parts
+function readSwitch(text) {
+  const parts = text.split(/\s*·\s*/);
+  const out = { from: "", to: "", where: "", offscreen: true, line: "" };
+  const fromTo = (parts.shift() || "").replace(/\.$/, "");
+  const ft = fromTo.split(/\s*(?:→|->)\s*|\s+to\s+/);
+  out.from = ft[0] || ""; out.to = ft[1] || "";
+  for (const p of parts) {
+    if (/^where:/i.test(p)) out.where = p.replace(/^where:\s*/i, "");
+    else if (/^on[\s-]?screen$/i.test(p)) out.offscreen = false;
+    else if (/^off[\s-]?screen$/i.test(p)) out.offscreen = true;
+    else out.line = [out.line, p].filter(Boolean).join(" ");
+  }
+  const tail = fromTo.match(/^[^.]*\.\s*(.+)$/);
+  if (!out.line && tail) { out.line = tail[1]; out.to = out.to.replace(/\..*$/, ""); }
+  return out;
+}
+
+export function parseOverture(md) {
   const lines = (md || "").replace(/\r/g, "").split("\n");
   const scenes = [];
-  let cur = null;
+  const preflight = [];
+  let cur = null, inPreflight = false, pendingSwitch = null;
   for (const raw of lines) {
     const line = raw.trim();
+    if (/^#{1,4}\s*pre[\s-]?flight\b/i.test(line)) { inPreflight = true; cur = null; continue; }
+    if (inPreflight) {
+      if (/^#{1,4}\s/.test(line)) inPreflight = false;
+      else {
+        const item = line.match(/^[-*]\s+(?:\[[ xX]?\]\s*)?(.+)$/);
+        if (item) preflight.push(clean(item[1]));
+        continue;
+      }
+    }
     const head = line.match(/^#{2,4}\s*Scene\s+(\d+)\s*[·:\-–—]\s*(.+)$/i);
     if (head) {
       const parts = head[2].split(/\s*·\s*/);
-      cur = { num: Number(head[1]), title: clean(parts[0] || `Scene ${head[1]}`), persona: "", minutes: 0, notes: [] };
+      cur = { num: Number(head[1]), title: clean(parts[0] || `Scene ${head[1]}`), persona: "", minutes: 0, notes: [], switchIn: pendingSwitch };
+      pendingSwitch = null;
       for (const p of parts.slice(1)) {
         const persona = p.match(/^Persona:\s*(.+)$/i);
         const mins = p.match(/~?\s*(\d+(?:\.\d+)?)\s*min/i);
@@ -43,13 +81,15 @@ export function parseScenes(md) {
     const bullet = line.replace(/^[-*]\s+/, "");
     const field = bullet.match(/\*\*([^*:]+):?\*\*:?\s*(.*)$/);
     if (field) {
-      const key = FIELD_NAMES[field[1].trim().toLowerCase()];
+      const name = field[1].trim().toLowerCase();
+      if (name === "persona switch") { pendingSwitch = readSwitch(clean(field[2])); continue; }
+      const key = FIELD_NAMES[name];
+      if (key === "backstage") { cur.backstage = readBackstage(clean(field[2])); continue; }
       if (key) { cur[key] = clean(field[2]); continue; }
     }
-    if (/persona switch/i.test(bullet)) continue;
     cur.notes.push(clean(bullet.replace(/^[^\w“"'(]+/u, "")));
   }
-  return scenes.filter((s) => s.hook || s.click || s.land);
+  return { preflight, scenes: scenes.filter((s) => s.hook || s.click || s.land) };
 }
 
 const fmt = (secs) => {
@@ -73,7 +113,9 @@ export function openRehearsal(scenes, title = "Your Overture", markdown = "") {
   dialog?.remove();
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const total = scenes.reduce((a, s) => a + (s.minutes || 0), 0) * 60;
-  const state = { idx: 0, done: scenes.map(() => false), running: false, elapsed: 0, sceneElapsed: scenes.map(() => 0), notes: false };
+  const { preflight } = parseOverture(markdown);
+  const hasPre = preflight.length > 0;
+  const state = { idx: hasPre ? -1 : 0, done: scenes.map(() => false), pre: preflight.map(() => false), running: false, elapsed: 0, sceneElapsed: scenes.map(() => 0), notes: false };
   let timer = null;
 
   dialog = el("dialog", "rehearsal");
@@ -118,6 +160,17 @@ export function openRehearsal(scenes, title = "Your Overture", markdown = "") {
   );
   const count = el("p", "rh-count");
   nav.append(purpose, count);
+  let preBtn = null, preMark = null;
+  if (hasPre) {
+    preBtn = el("button", "rh-scene rh-scene-pre");
+    preBtn.type = "button";
+    preMark = el("span", "rh-mark", "✦");
+    const t = el("span", "rh-scene-text");
+    t.append(el("span", "rh-scene-title", "Pre-flight"), el("span", "rh-scene-min", ""));
+    preBtn.append(preMark, t);
+    preBtn.addEventListener("click", () => go(-1));
+    nav.append(preBtn);
+  }
   const sceneButtons = scenes.map((s, i) => {
     const b = el("button", "rh-scene");
     b.type = "button";
@@ -147,7 +200,35 @@ export function openRehearsal(scenes, title = "Your Overture", markdown = "") {
     cards[key] = { c, v };
   });
   meta.style.setProperty("--i", 0); h.style.setProperty("--i", 1); hook.style.setProperty("--i", 2);
-  stageEl.append(meta, h, hook, grid);
+
+  const switchCard = el("div", "rh-switch rh-anim");
+  switchCard.style.setProperty("--i", 1);
+  const switchLabel = el("p", "rh-switch-label");
+  const switchWho = el("p", "rh-switch-who");
+  const switchWhere = el("p", "rh-switch-where");
+  const switchLine = el("p", "rh-switch-line");
+  switchCard.append(switchLabel, switchWho, switchWhere, switchLine);
+
+  const backstage = el("div", "rh-backstage rh-anim");
+  backstage.style.setProperty("--i", 7);
+  const backBadge = el("p", "rh-backstage-badge");
+  const backText = el("p", "rh-backstage-text");
+  backstage.append(backBadge, backText);
+
+  const preList = el("ul", "rh-preflight rh-anim");
+  preList.style.setProperty("--i", 3);
+  const preItems = preflight.map((text, i) => {
+    const li = el("li");
+    const id = `rh-pre-${i}`;
+    const box = el("input"); box.type = "checkbox"; box.id = id;
+    const lab = el("label", null, text); lab.htmlFor = id;
+    box.addEventListener("change", () => { state.pre[i] = box.checked; paintPre(); });
+    li.append(box, lab);
+    preList.append(li);
+    return box;
+  });
+
+  stageEl.append(meta, h, switchCard, hook, preList, grid, backstage);
   const sceneClock = el("p", "rh-scene-clock");
   const actions = el("div", "rh-actions");
   const prev = el("button", "rh-btn ghost", "Previous");
@@ -177,8 +258,55 @@ export function openRehearsal(scenes, title = "Your Overture", markdown = "") {
   document.body.append(dialog);
 
   let lastIdx = 0;
+  function paintPre() {
+    if (!hasPre) return;
+    const ready = state.pre.filter(Boolean).length;
+    preBtn.querySelector(".rh-scene-min").textContent = `${ready} of ${preflight.length} ready`;
+    preBtn.classList.toggle("done", ready === preflight.length);
+    preMark.textContent = ready === preflight.length ? "✓" : "✦";
+    if (state.idx === -1) next.textContent = ready === preflight.length ? "Start the demo" : "Skip to Scene 1";
+  }
+
   function paint(animate) {
+    const onPre = state.idx === -1;
+    stageEl.classList.toggle("is-pre", onPre);
+    preBtn?.classList.toggle("current", onPre);
+    preBtn?.setAttribute("aria-current", onPre ? "step" : "false");
+    if (onPre) {
+      sceneButtons.forEach(({ b }) => { b.classList.remove("current"); b.setAttribute("aria-current", "false"); });
+      count.textContent = `${state.done.filter(Boolean).length} of ${scenes.length} scenes complete`;
+      meta.textContent = "Before the curtain";
+      h.textContent = "Pre-flight";
+      hook.textContent = "Set everything up before the meeting, so nothing changes live. Each persona in its own window, access already assigned, data reset.";
+      switchCard.hidden = true; backstage.hidden = true; grid.hidden = true; preList.hidden = false;
+      prev.disabled = true;
+      sceneClock.textContent = "";
+      if (animate && !reduceMotion) { stageEl.classList.remove("rh-in", "from-left", "from-right"); void stageEl.offsetWidth; stageEl.classList.add("rh-in", "from-left"); }
+      lastIdx = -1;
+      paintPre();
+      sceneHeads.forEach((x) => x.classList.remove("rh-here"));
+      tick(true);
+      return;
+    }
+    grid.hidden = false; preList.hidden = true;
     const s = scenes[state.idx];
+    const sw = s.switchIn;
+    switchCard.hidden = !sw;
+    if (sw) {
+      switchLabel.textContent = sw.offscreen ? "Persona switch · off screen" : "Persona switch · on screen";
+      switchWho.textContent = [sw.from, sw.to].filter(Boolean).join("  →  ");
+      switchWhere.textContent = sw.where ? `Where: ${sw.where}` : "";
+      switchWhere.hidden = !sw.where;
+      switchLine.textContent = sw.line ? `Say while switching: ${sw.line}` : "";
+      switchLine.hidden = !sw.line;
+    }
+    const bs = s.backstage;
+    backstage.hidden = !bs;
+    if (bs) {
+      backstage.classList.toggle("off", bs.offscreen);
+      backBadge.textContent = bs.offscreen ? "Backstage · off screen · stop sharing first" : "Backstage · on screen · safe to show";
+      backText.textContent = bs.text;
+    }
     const doneCount = state.done.filter(Boolean).length;
     count.textContent = `${doneCount} of ${scenes.length} scenes complete`;
     sceneButtons.forEach(({ b, mark }, i) => {
@@ -198,7 +326,7 @@ export function openRehearsal(scenes, title = "Your Overture", markdown = "") {
       c.hidden = !text;
     }
     next.textContent = state.idx === scenes.length - 1 ? (state.done[state.idx] ? "Finished" : "Mark complete") : (state.done[state.idx] ? "Next scene" : "Mark complete, next scene");
-    prev.disabled = state.idx === 0;
+    prev.disabled = state.idx === 0 && !hasPre;
     if (animate && !reduceMotion) {
       stageEl.classList.remove("rh-in", "from-left", "from-right");
       void stageEl.offsetWidth;
@@ -230,6 +358,7 @@ export function openRehearsal(scenes, title = "Your Overture", markdown = "") {
     toggle.textContent = state.running ? "Pause" : (state.elapsed ? "Resume" : "Start");
     clockWrap.classList.toggle("running", state.running);
     fill.style.width = total ? `${Math.min(100, (state.elapsed / total) * 100)}%` : `${(state.done.filter(Boolean).length / scenes.length) * 100}%`;
+    if (state.idx === -1) return;
     const s = scenes[state.idx];
     const budget = (s.minutes || 0) * 60;
     const used = state.sceneElapsed[state.idx];
@@ -238,7 +367,7 @@ export function openRehearsal(scenes, title = "Your Overture", markdown = "") {
   }
 
   function go(i) {
-    const n = Math.max(0, Math.min(scenes.length - 1, i));
+    const n = Math.max(hasPre ? -1 : 0, Math.min(scenes.length - 1, i));
     if (n === state.idx) return;
     state.idx = n; paint(true); main.focus({ preventScroll: true });
   }
@@ -257,6 +386,7 @@ export function openRehearsal(scenes, title = "Your Overture", markdown = "") {
   toggle.addEventListener("click", toggleTimer);
   prev.addEventListener("click", () => go(state.idx - 1));
   next.addEventListener("click", () => {
+    if (state.idx === -1) { go(0); if (!state.running) toggleTimer(); return; }
     state.done[state.idx] = true;
     if (state.idx < scenes.length - 1) go(state.idx + 1);
     else paint(false);
