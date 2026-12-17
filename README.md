@@ -22,6 +22,8 @@ It turns two kinds of source material into a more relevant demo strategy:
 - **Brief me:** a concise room brief and source receipts, under 200 words.
 - **What's coming?:** evidence-backed predictions about themes that may become future buying priorities.
 
+Every Overture includes a **Pre-flight** checklist and **Backstage** cues (marked off screen or on screen) so persona switches, logins and permission changes happen out of view. **Rehearsal mode** walks the Overture scene by scene with timers, the Pre-flight checklist, persona switch cards and a full talk track panel.
+
 The Studio also supports transcript file uploads (.txt, .md, .vtt, .srt), a fictional sample, streaming generation, Markdown copy, and Markdown download.
 
 ## Product principles
