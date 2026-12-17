@@ -223,6 +223,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .int-icon { width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: var(--blush-2); border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; }
 .int-icon img, .int-icon svg { display: block; }
 .int-icon-sf { background: #00a1e0; border-color: #00a1e0; color: #fff; font-weight: 700; font-size: 18px; }
+.int-icon-sf:has(img) { background: var(--blush-2); border-color: var(--line); }
+.int-icon-sf img { width: 30px; height: auto; }
+.int-icon-sf img + .sf-fallback { display: none; }
 .integration-name { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
 .integration-card > p { font-size: 14px; line-height: 1.5; color: var(--text); }
 .integration-status { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-family: var(--mono); font-size: 11px; white-space: nowrap; color: var(--muted); background: var(--blush-2); border: 1px solid var(--line); }
